@@ -1,9 +1,18 @@
 #! /bin/sh -e
 
+function graceful_stop() {
+    echo "Graceful stop, received SIGTERM"
+    trap - SIGTERM
+    kill -SIGTERM "$@" 2>/dev/null || true
+    wait "$@" 2>/dev/null || true
+    sleep 1; exit 0
+}
+
 if [ -d /run/secrets ] && [ -s /run/secrets/$SECRETNAME ]; then
   API_PASSWORD=$(cat /run/secrets/$SECRETNAME)
 fi
 
+umask 007
 if [ ! -e /etc/nut/.setup ]; then
   if [ -e /etc/nut/local/ups.conf ]; then
     cp /etc/nut/local/ups.conf /etc/nut/ups.conf
@@ -70,16 +79,24 @@ EOF
   touch /etc/nut/.setup
 fi
 
-chgrp $GROUP /etc/nut/*
-chmod 640 /etc/nut/*
-mkdir -p -m 2750 /dev/shm/nut
-chown $USER:$GROUP /dev/shm/nut
-[ -e /var/run/nut ] || ln -s /dev/shm/nut /var/run
+mkdir -p -m 2770 /dev/shm/nut
+[ -e /run/nut ] || ln -s /dev/shm/nut /run/
 # Issue #15 - change pid warning message from "No such file" to "Ignoring"
-echo 0 > /var/run/nut/upsd.pid && chown $USER:$GROUP /var/run/nut/upsd.pid
-echo 0 > /var/run/upsmon.pid
+echo 0 > /run/nut/upsd.pid
+echo 0 > /run/upsmon.pid
+if [ $(id -u) = 0 ]; then
+  chgrp $GROUP /dev/shm/nut /run/nut/upsd.pid
+  CTL_USER=root
+else
+  CTL_USER=$USER
+fi
 
 ulimit -n $ULIMIT
-/usr/sbin/upsdrvctl -u root start
+/usr/sbin/upsdrvctl -u $CTL_USER start
 /usr/sbin/upsd -u $USER
-exec /usr/sbin/upsmon -F
+/usr/sbin/upsmon -F &
+PID=$!
+
+trap "graceful_stop $(cat /run/upsmon.pid /run/nut/*.pid) $PID" SIGTERM
+wait
+sleep 5 && exit 1

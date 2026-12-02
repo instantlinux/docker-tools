@@ -1,8 +1,10 @@
 #!/bin/sh -e
 
 function graceful_stop() {
-    echo "Received SIGTERM"
-    kill -SIGTERM $(cat /run/keepalived/*.pid)
+    echo "Graceful stop, received SIGTERM"
+    trap - SIGTERM
+    kill -SIGTERM "$@" 2>/dev/null || true
+    wait "$@" 2>/dev/null || true
     sleep 1; exit 0
 }
 
@@ -15,11 +17,8 @@ HAPROXY_PATH=/usr/local/etc/haproxy
 if [ ! -e $HAPROXY_PATH/haproxy.cfg ]; then
   cat <<EOF >$HAPROXY_PATH/haproxy.cfg
 global
-	log 127.0.0.1	local1 notice
+	log             stdout format raw local0 notice
 	maxconn		4096
-	user		haproxy
-	group		haproxy
-	daemon
 
 defaults
 	log		global
@@ -50,25 +49,17 @@ if [ -d /usr/local/etc/haproxy.d ] && [ "$(ls -A /usr/local/etc/haproxy.d)" ]; t
   CMD_OPTS="-- /usr/local/etc/haproxy.d/*"
 fi
 
-sed -i -e 's/^module[(]load="imklog"/# module(load="imklog"/' \
-       -e 's/^module[(]load="immark"/# module(load="immark"/' /etc/rsyslog.conf
-if [ ! -e /etc/rsyslog.d/udp.conf ]; then
-  mkdir -p /etc/rsyslog.d
-  cat <<EOF > /etc/rsyslog.d/udp.conf
-module(load="imudp")
-\$UDPServerRun 514
-\$UDPServerAddress 127.0.0.1
-EOF
-fi
-> /var/log/messages
-rm -f /run/rsyslogd.pid && rsyslogd
-
-if ! keepalived -i $KEEPALIVE_CONFIG_ID; then
+keepalived -n -i $KEEPALIVE_CONFIG_ID --log-console &
+sleep 0.5
+if ! kill -USR1 `cat /run/keepalived/vrrp.pid`; then
   echo keepalived did not start, needs working /etc/keepalived/keepalived.conf
+  exit 1
 fi
-trap graceful_stop SIGTERM
 
 sleep 10
-haproxy -f $HAPROXY_PATH/haproxy.cfg $CMD_OPTS || true
-tail +1 -f /var/log/messages &
+haproxy -f $HAPROXY_PATH/haproxy.cfg $CMD_OPTS &
+PID_HAPROXY=$!
+
+trap "graceful_stop `cat /run/keepalived/*` $PID_HAPROXY" SIGTERM
 wait
+sleep 5 && exit 1

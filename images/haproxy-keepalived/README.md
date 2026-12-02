@@ -18,7 +18,7 @@ Configuration is defined as files in volumes mounted as
 
 See the [haproxy-keepalived/examples/](https://github.com/instantlinux/docker-tools/blob/main/images/haproxy-keepalived/examples) directory under this git repository to get started.
 
-This requires NET_ADMIN privileges: keepalived will run as root (but you can specify user `haproxy` or `keepalived_script` for the `vrrp_script` directive); haproxy will downgrade itself to user `haproxy` after startup. Also, you will need the ip_vs kernel module and ip_nonlocal set on the host running docker engine:
+This requires NET_ADMIN, NET_BIND_SERVICE and NET_RAW kernel privileges: both haproxy and keepalived will run as haproxy (specify user `haproxy` for keepalived's `script_user` or `vrrp_script` directive). Also, you will need the ip_vs kernel module and ip_nonlocal set on the host running docker engine:
 ```
 echo ip_vs >>/etc/modules.conf
 echo net.ipv4.ip_nonlocal_bind=1 >/etc/sysctl.d/99-haproxy.conf
@@ -40,13 +40,15 @@ These variables can be passed to the image from kubernetes.yaml or docker-compos
 | Variable | Default | Description |
 | -------- | ------- | ----------- |
 |KEEPALIVE_CONFIG_ID| main | Which configuration to use (usually a hostname) |
-|PORT_HAPROXY_STATS| 8080 | What port to use for stats page |
+|PORT_HAPROXY_STATS| 18080 | What port to use for stats page |
 |STATS_ENABLE| yes | Whether to include stats | 
 |STATS_SECRETNAME|haproxy-stats-password | Secret to use for stats page |
 |STATS_USER|haproxy|Username for stats page basic-auth |
 |STATS_URI|/stats| URI for stats page |
 |TIMEOUT|50000| Timeout for haproxy (ms)|
 | TZ | UTC | time zone for syslog |
+
+Container UID is 99 (same as the official haproxy image).
 
 ### Secrets
 

@@ -18,11 +18,14 @@ deployment:
   hostPID: false
   nodeSelector:
     service.haproxy-keepalived: allow
+  podSecurityContext:
+    runAsUser: 99
   replicas: 2
   securityContext:
+    allowPrivilegeEscalation: true
     capabilities:
       drop: [ ALL ]
-      add: [ NET_ADMIN, NET_BIND_SERVICE, NET_RAW, SETGID, SETUID ]
+      add: [ NET_ADMIN, NET_BIND_SERVICE, NET_RAW ]
   strategy:
     type: Recreate
 volumeMounts:
@@ -55,12 +58,11 @@ image:
 nameOverride: ""
 fullnameOverride: ""
 
-serviceAccount:
-  create: true
+# serviceAccount: {}
 service:
   clusterIP: None
   ports:
-  - { port: 8080, targetPort: 8080 }
+  - { port: 8080, targetPort: 18080 }
   type: ClusterIP
 autoscaling:
   enabled: false

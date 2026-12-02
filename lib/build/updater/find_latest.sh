@@ -41,7 +41,7 @@ docker run --rm -i alpine:$ALPINE_VERSION sh <<'EOF'
 echo " " \"alpine-packages\": {
 for IMG in data-sync ddclient dhcpd-dns-pxe dovecot ez-ipupdate git-dump \
     git-pull haproxy-keepalived mysqldump nagios nut-upsd openldap postfix \
-    postfix-python proftpd rest-server rsyslogd samba samba-dc \
+    postfix-python proftpd restic rest-server rsyslogd samba samba-dc \
     udp-nginx-proxy vsftpd; do
   case $IMG in
     data-sync)       PKG=unison;;

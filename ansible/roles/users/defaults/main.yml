@@ -32,12 +32,16 @@ local_user_defaults:
     uid: 90
   - name: dovenull
     uid: 91
+  - name: haproxy
+    uid: 99
   - name: nexus
     uid: 200
   - name: grafana
     uid: 472
   - name: synapse
     uid: 991
+  - name: guacamole
+    uid: 1001
   - name: jira
     uid: 2001
   - name: vaultwarden
@@ -83,6 +87,8 @@ local_user_defaults:
     uid: 2037
   - name: nginx
     uid: 2038
+  - name: nut
+    uid: 2039
   - name: weewx
     uid: 2071
   - name: coredns-cainj-envoy

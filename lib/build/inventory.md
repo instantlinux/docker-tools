@@ -62,7 +62,7 @@
 |  | snappymail | v2.38.2 |  |
 |  | splunk | 10.6.1 |  |
 |  | squirrelmail | latest |  |
-|  | synapse | v1.165.0 |  |
+|  | synapse | v1.166.0 |  |
 |  | vaultwarden | 1.37.5-alpine |  |
 |  | wordpress | 7.0.0-php8.5-apache |  |
 |  | wx-nginx | 1.31.8-alpine |  |

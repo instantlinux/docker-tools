@@ -1,0 +1,15 @@
+apiVersion: v2
+name: restic
+description: Restic backup client
+home: https://github.com/instantlinux/docker-tools
+sources:
+- https://github.com/restic/restic
+- https://github.com/instantlinux/docker-tools
+type: application
+version: 0.18.1-9
+appVersion: "0.18.1-r9"
+dependencies:
+- name: chartlib
+  version: 0.26.11-2
+  repository: oci://ghcr.io/instantlinux/charts
+  # also available at oci://registry-1.docker.io/instantlinux

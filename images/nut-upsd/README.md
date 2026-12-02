@@ -61,6 +61,9 @@ SERVER | primary | primary instance shuts down after secondaries
 ULIMIT | 2048 | open-files ulimit
 USER | nut | local user
 VENDORID | | vendor ID for ups.conf
+
+Container UID is 2039.
+
 ### Notes
 
 To define a notify script, volume-mount it via your docker-compose file under /usr/local/bin or in your helm values overrides and set the NOTIFYCMD environment variable. (*Don't* mount any executable scripts under /etc/nut, put them under /usr/local).

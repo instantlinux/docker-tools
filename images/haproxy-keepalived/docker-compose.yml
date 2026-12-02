@@ -13,12 +13,10 @@ services:
     secrets:
      - haproxy-stats-password
     cap_drop: [ ALL ]
-    cap_add: [ NET_ADMIN, NET_BIND_SERVICE, NET_RAW, SETGID, SETUID ]
+    cap_add: [ NET_ADMIN, NET_BIND_SERVICE, NET_RAW ]
     network_mode: host
     # Uncomment if you want to use vrrp_track_process
     # pid: host
-    cap_add:
-    - NET_ADMIN
 
 secrets:
   haproxy-stats-password:
