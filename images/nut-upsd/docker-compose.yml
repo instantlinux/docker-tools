@@ -1,6 +1,8 @@
 services:
   app:
     image: ${REGISTRY_URI:-instantlinux}/nut-upsd:${VERSION_NUT_UPSD:-latest}
+    cap_drop: [ ALL ]
+    cap_add: [ SETGID, SETUID ]
     restart: always
     environment:
       NUT_DEBUG_LEVEL: 0
@@ -9,7 +11,8 @@ services:
     - ${PORT_UPSD_1:-3493}:3493
     secrets:
     - nut-upsd-password
-    privileged: true
+    devices:
+    - /dev/bus/usb:/dev/bus/usb
 
 secrets:
   nut-upsd-password:

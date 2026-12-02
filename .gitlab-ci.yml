@@ -21,6 +21,7 @@ stages:
   - postfix
   - postfix-python
   - proftpd
+  - restic
   - rest-server
   - rsyslogd
   - samba
@@ -226,6 +227,15 @@ proftpd:
       job: prepare
   only:
     changes: [ images/proftpd/**, .image-gitlab-ci.yml ]
+
+restic:
+  stage: restic
+  trigger:
+    include:
+    - artifact: .child-restic.yml
+      job: prepare
+  only:
+    changes: [ images/restic/**, .image-gitlab-ci.yml ]
 
 rest-server:
   stage: rest-server

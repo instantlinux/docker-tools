@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "local.fullname" . }}-cron
+  labels:
+    {{- include "local.labels" . | nindent 4 }}
+data:
+  crontab: |
+{{- $offset := 0 }}
+{{- range .Values.cron.dests }}
+  {{- $dest := . -}}
+  {{- $hour := add (index $.Values.cron.sched.backup 0) $offset -}}
+  {{- $minute := add (index $.Values.cron.sched.backup 1) $offset }}
+  {{ range $repo, $value := $.Values.repos }}
+    {{- $itemkey := "" }}
+    {{- if and (eq $offset 0) (hasKey $value "key") }}
+      {{- $itemkey = list ". ~/set-key.sh" $value.key "&& " | join " " }}
+    {{- end }}
+    {{- $itemdest := $dest }}
+    {{- if hasKey $value "dests" }}
+      {{- $itemdest = index $value.dests $offset }}
+    {{- end }}
+    {{- $itemhour := $hour }}
+    {{- if hasKey $value "hours" }}
+      {{- $itemhour = $value.hours }}
+    {{- end }}
+    {{ printf "%v %v * * %s  %srestic -r %s%s backup $BACKUP_OPTS -x %s | grep -v percent_done >>/var/log/restic.log && touch /var/log%s/%s-%s-status.txt" 
+       $minute $itemhour ($value.weekdays | default "*")
+       $itemkey $itemdest $repo $value.src
+       (ternary "/week" "" (not (empty $value.weekdays)))
+       (index $.Values.cron.statusPrefix $offset) $repo -}}
+    {{- $minute = add $minute $.Values.cron.sched.slew -}}
+  {{- end }}
+
+  {{- $hour := add (index $.Values.cron.sched.forget 0) $offset -}}
+  {{- $minute := add (index $.Values.cron.sched.forget 1) $offset }}
+  {{ range $repo, $value := $.Values.repos }}
+    {{- $itemkey := "" }}
+    {{- if and (eq $offset 0) (hasKey $value "key") }}
+      {{- $itemkey = list ". ~/set-key.sh" $value.key "&& " | join " " }}
+    {{- end }}
+    {{- $itemdest := $dest }}
+    {{- if hasKey $value "dests" }}
+      {{- $itemdest = index $value.dests $offset }}
+    {{- end }}
+    {{- $itemretain := "" }}
+    {{- if hasKey $value "retain" }}
+      {{- $itemretain = printf "%s " $value.retain }}
+    {{- end }}
+    {{ printf "%v %v * * *  %srestic -r %s%s $RETAIN_SCHED %s>>/var/log/restic.log" $minute $hour $itemkey $itemdest $repo $itemretain -}}
+    {{- $minute = add $minute $.Values.cron.sched.slew -}}
+  {{- end }}
+
+  {{- $hour := add (index $.Values.cron.sched.check 0) $offset -}}
+  {{- $minute := add (index $.Values.cron.sched.check 1) $offset }}
+  {{ range $repo, $value := $.Values.repos }}
+    {{- $itemkey := "" }}
+    {{- if and (eq $offset 0) (hasKey $value "key") }}
+      {{- $itemkey = list ". ~/set-key.sh" $value.key "&& " | join " " }}
+    {{- end }}
+    {{- $itemdest := $dest }}
+    {{- if hasKey $value "dests" }}
+      {{- $itemdest = index $value.dests $offset }}
+    {{- end }}
+    {{ printf "%v %v * * 0  %srestic -r %s%s check --verbose >>/var/log/restic.log" $minute $hour $itemkey $itemdest $repo }}
+    {{- $minute = add $minute $.Values.cron.sched.slew -}}
+  {{- end }}
+
+  {{- $hour := index $.Values.cron.sched.prune 0 -}}
+  {{- $minute := index $.Values.cron.sched.prune 1 -}}
+  {{- $day := add (index $.Values.cron.sched.prune 2) $offset }}
+  {{ range $repo, $value := $.Values.repos }}
+    {{- $itemkey := "" }}
+    {{- if and (eq $offset 0) (hasKey $value "key") }}
+      {{- $itemkey = list ". ~/set-key.sh" $value.key "&& " | join " " }}
+    {{- end }}
+    {{- $itemdest := $dest }}
+    {{- if hasKey $value "dests" }}
+      {{- $itemdest = index $value.dests $offset }}
+    {{- end }}
+    {{ printf "%v %v %v * *  %srestic -r %s%s prune >>/var/log/restic.log" $minute $hour $day $itemkey $itemdest $repo }}
+    {{- $minute = add $minute $.Values.cron.sched.slew -}}
+  {{- end }}
+
+  {{- $offset = add $offset 1 }}
+{{- end }}

@@ -70,7 +70,7 @@
     "snappymail": {"repository": "djmaze/snappymail", "version": "v2.38.2", "paths": ["k8s/helm/snappymail/Chart.yaml", "README.md"]},
     "splunk": {"repository": "splunk/splunk", "version": "10.6.1", "paths": ["k8s/helm/splunk/Chart.yaml", "README.md"]},
     "squirrelmail": {"repository": "nexus.instantlinux.net/squirrelmail", "version": "latest", "paths": ["k8s/helm/squirrelmail/Chart.yaml"]},
-    "synapse": {"repository": "matrixdotorg/synapse", "version": "v1.165.0", "paths": ["k8s/helm/synapse/Chart.yaml", "README.md"]},
+    "synapse": {"repository": "matrixdotorg/synapse", "version": "v1.166.0", "paths": ["k8s/helm/synapse/Chart.yaml", "README.md"]},
     "vaultwarden": {"repository": "vaultwarden/server", "version": "1.37.5-alpine", "paths": ["k8s/helm/vaultwarden/Chart.yaml"]},
     "wordpress": {"repository": "wordpress", "version": "7.0.0-php8.5-apache", "paths": ["k8s/helm/wordpress/Chart.yaml"]},
     "wx-nginx": {"repository": "nginx", "version": "1.31.8-alpine", "paths": ["k8s/helm/wx-nginx/Chart.yaml"]}

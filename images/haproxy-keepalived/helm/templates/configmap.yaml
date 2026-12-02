@@ -9,6 +9,7 @@ data:
   keepalived.conf: |
     global_defs {
       max_auto_priority 10
+      script_user haproxy
     }
     {{- range .Values.vips }}
     vrrp_instance {{ .instance }} {

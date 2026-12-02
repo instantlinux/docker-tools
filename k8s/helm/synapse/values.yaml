@@ -84,6 +84,8 @@ email:
   validation_token_lifetime: 15m
 
 deployment:
+  args: ["--config-path=/data/homeserver.yaml"]
+  command: ["python", "-m", "synapse.app.homeserver"]
   env:
     # These variables are used for initial generate
     synapse_server_name: synapse
@@ -112,6 +114,8 @@ deployment:
       mountPath: /templates
     - name: config
       mountPath: /config
+  podSecurityContext:
+    fsGroup: 991
   resources:
     limits:
       memory: 1024Mi
@@ -121,7 +125,7 @@ deployment:
   securityContext:
     capabilities:
       drop: [ ALL ]
-      add: [ SETGID, SETUID ]
+    runAsUser: 991
 volumeMounts:
 - mountPath: /data
   name: data
@@ -204,7 +208,7 @@ admin:
 element:
   enabled: true
   image:
-    tag: v1.12.35
+    tag: v1.12.36
   fullnameOverride: synapse-element
   deployment:
     env:

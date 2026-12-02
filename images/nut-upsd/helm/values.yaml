@@ -9,9 +9,10 @@ deployment:
     nut_debug_level: 0
     serial: mustbeset
   securityContext:
+    allowPrivilegeEscalation: false
     capabilities:
       drop: [ ALL ]
-      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
+      add: [ SETGID, SETUID ]
   resources:
     limits:
       devic.es/usb: 1
@@ -28,7 +29,7 @@ volumeMounts:
 # With generic-device-plugin, the usbhid-ups driver does not require
 #  directly mounting the serial device
 # - name: usb
-#   mountpath: /dev/ttyUSB0
+#   mountPath: /dev/ttyUSB0
 
 # To define a notify script, add this in your value overrides, set
 #    configmap.enabled, and add script under configmap.data.notify
@@ -43,7 +44,6 @@ volumeMounts:
 volumes:
 # - name: usb
 #   hostPath: { path: /dev/ttyUSB0 }
-
 # - name: notifycmd
 #   configMap:
 #     name: nut-upsd
