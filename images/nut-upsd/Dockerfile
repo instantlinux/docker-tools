@@ -38,12 +38,14 @@ HEALTHCHECK CMD upsc $NAME@localhost:3493 2>&1|grep -q stale && \
 
 RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/community" \
       >> /etc/apk/repositories && \
+    echo "@edgemain https://dl-cdn.alpinelinux.org/alpine/edge/main" \
+      >> /etc/apk/repositories && \
     adduser -DH -g nut -h /var/lib/nut -u $UID -s /sbin/nologin nut && \
     addgroup root nut && \
     apk add --no-cache dash && \
     apk add -u --no-cache nut@edge=$NUT_VERSION \
-      busybox curl linux-pam libcrypto3 libexpat libssl3 libusb musl \
-      net-snmp-libs util-linux musl-utils nghttp2-libs && \
+      busybox curl linux-pam libcrypto3 libexpat libssl3 libusb musl@edgemain \
+      net-snmp-libs util-linux musl-utils@edgemain nghttp2-libs && \
     chown -R root:$UID /run /etc/nut && chmod 2770 /run /etc/nut
 
 EXPOSE 3493
