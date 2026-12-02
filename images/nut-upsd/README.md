@@ -5,17 +5,15 @@ The Network UPS Tools (nut) package in an Alpine container, with enough configur
 
 ### Usage
 
-See the kubernetes.yaml / docker-compose.yml files provided here in the source directory; this needs to run in privileged mode in order to access USB devices.
+See the kubernetes.yaml / docker-compose.yml files provided here in the source directory; under kubernetes this needs the generic-device-plugin in order to access USB devices as non-root user.
 
-Pick a random password for the API user and place it in a Docker secret (if you're not using swarm or kubernetes, put it in the filepath as shown at bottom of docker-compose.yml, e.g. /var/adm/admin/secrets/nut-upsd-password).
+Pick a random password for the API user and place it in a Docker secret (if you're not using kubernetes, put it in the filepath as shown at bottom of docker-compose.yml, e.g. /var/adm/admin/secrets/nut-upsd-password).
 
 This will expose TCP port 3493; to reach it with the standard Nagios plugin, set up a service to invoke:
 
 ```
 /usr/lib/nagios/plugins/check_ups -H <dockerhost> -u <name> [ -p <port> ]
 ```
-
-As a read-only service intended for monitoring, this container makes no attempt to lock down network security.
 
 Verified with the most-common type of UPS, the APC consumer-grade product; Tripp Lite models also (probably) work. CyberPower models need a MAXAGE parameter set longer than default (25). Note that the usbhid-ups driver for APC requires you to provide the correct 12-digit hardware serial number. All other parameter defaults will work.
 
