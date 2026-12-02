@@ -15,6 +15,7 @@ ENV TZ=UTC
 
 RUN apk add --update restic=$RESTIC_VERSION ca-certificates libcap \
       supercronic tzdata && \
+    apk upgrade && \
     setcap 'cap_dac_read_search=+ep' /usr/bin/restic && \
     adduser -D -u $UID -g "Restic client" restic-bkp && \
     mkdir -m 2750 /home/restic-bkp/.cache /home/restic-bkp/.restic && \

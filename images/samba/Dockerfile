@@ -20,7 +20,7 @@ ENV CONFIG_FILE=/etc/samba/smb.conf \
 RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
       >> /etc/apk/repositories && \
     apk add -u --no-cache samba@edge=$SAMBA_VERSION shadow tzdata \
-      libcrypto3 libssl3 cups-libs@edge
+      libcrypto3 libssl3 cups-libs@edge musl@edge musl-utils@edge
 
 VOLUME /etc/samba/conf.d /var/log/samba
 EXPOSE 137-138/udp 139 445

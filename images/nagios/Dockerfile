@@ -38,13 +38,14 @@ RUN addgroup -g $NAGIOS_GID nagios && \
       perl-crypt-x509 perl-libwww perl-text-glob perl-timedate \
       php83 php83-fpm py3-pip py3-pymysql python3 ssmtp tzdata \
       samba-client@edge && \
+    apk upgrade && \
     addgroup nginx nagios && \
     chmod u+s /usr/lib/nagios/plugins/check_ping && \
     sed -i -e s/use_syslog=.*/use_syslog=0/ \
            -e s/^cfg_file/#cfg_file/ /etc/nagios/nagios.cfg && \
     echo '$USER2$=/opt/nagios/plugins' >> /etc/nagios/resource.cfg && \
     mv /etc/nagios/nagios.cfg /etc/nagios/nagios.cfg.proto && \
-    chgrp /etc/nagios /etc/ssmtp && \
+    chgrp nagios /etc/nagios /etc/ssmtp && \
     chmod g+ws /etc/nagios /etc/ssmtp && \
     ln -fns /usr/local/bin/mail.sh /usr/sbin/sendmail && \
     ln -s /usr/local/bin/mail.sh /usr/bin/mail && \
