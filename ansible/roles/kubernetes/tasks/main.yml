@@ -57,7 +57,18 @@
     dest: /etc/containerd/config.toml
   notify: Restart containerd
 
+- name: Configure crictl
+  ansible.builtin.copy:
+    content: |
+      runtime-endpoint: unix:///run/containerd/containerd.sock
+      image-endpoint: unix:///run/containerd/containerd.sock
+      timeout: 10
+      debug: false
+    dest: /etc/crictl.yaml
+    mode: 0644
+
 - include_tasks: cri-dockerd.yml
+  when: k8s.runtime == "docker"
 
 - name: Set up control plane
   include_tasks: cplane.yml

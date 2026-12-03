@@ -15,13 +15,13 @@ k8s_defaults:
   apt_repo:
     # TODO parameterize hardcoded 1.37 value
     url: https://pkgs.k8s.io/core:/stable:/v1.37/deb
+  cplane: false
   cplane_hostip: "{{ hostvars[groups['k8s_cplane'][0]]['ansible_default_ipv4']['address'] | default(groups['k8s_cplane'][0]) }}"
   cplane_vip: "{{ hostvars[groups['k8s_cplane'][0]]['ansible_default_ipv4']['address'] | default(groups['k8s_cplane'][0]) }}"
-  cri_socket: unix:///var/run/cri-dockerd.sock
   kubeadm_opts: ''
   local_vols: /var/lib/docker/k8s-volumes
-  cplane: False
   pod_network: 10.244.0.0/16
+  runtime: containerd
   service:
     enabled: yes
     name: kubelet
@@ -33,6 +33,9 @@ k8s_defaults:
 k8s_override: {}
 k8s: "{{ k8s_defaults | combine(k8s_override) }}"
 
+cri_socket: "{{ 'unix:///run/containerd/containerd.sock'
+  if k8s.runtime == 'containerd' else 'unix:///var/run/docker.sock' }}"
+
 containerd_override: {}
 containerd_defaults:
   disabled_plugins: ["cri"]
@@ -43,6 +46,9 @@ containerd_defaults:
   debug:
     enabled: false
     level: info
+  grpc: {}
+  root: /var/lib/containerd
+  SystemdCgroup: true
 containerd: "{{ containerd_defaults | combine(containerd_override,
   recursive=true) }}"
 

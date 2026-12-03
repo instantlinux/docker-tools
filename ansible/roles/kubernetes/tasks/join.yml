@@ -17,7 +17,7 @@
           token: "{{ vault_k8s.join_token }}"
           unsafeSkipCAVerification: True
       nodeRegistration:
-        criSocket: {{ k8s.cri_socket }}
+        criSocket: {{ cri_socket }}
 
 - name: Check if kubeadm has already run
   ansible.builtin.stat:
@@ -25,7 +25,7 @@
   register: kubeadm_ca
 
 - name: Reset Kubernetes component
-  command: kubeadm reset --force --cri-socket {{ k8s.cri_socket }}
+  command: kubeadm reset --force --cri-socket {{ cri_socket }}
   register: reset_cluster
   when: not kubeadm_ca.stat.exists
 

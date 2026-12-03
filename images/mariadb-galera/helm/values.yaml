@@ -82,7 +82,7 @@ nameOverride: ""
 fullnameOverride: ""
 
 serviceAccount:
-  create: true
+  enable: false
 service:
   clusterIP: None
   type: ClusterIP

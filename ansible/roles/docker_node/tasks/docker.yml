@@ -154,13 +154,6 @@
       docker.compose.version }}/docker-compose-Linux-x86_64
   when: ansible_facts['distribution_version'] < '22.04'
 
-- name: Sysctl tuning parameters
-  ansible.builtin.sysctl:
-    name: "{{ item.key }}"
-    value: "{{ item.value }}"
-    sysctl_set: yes
-  with_dict: "{{ sysctl }}"
-
 - name: Docker service
   ansible.builtin.service:
     name: docker

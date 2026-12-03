@@ -2,6 +2,8 @@
 # defaults
 
 docker_defaults:
+  # Containerd is always installed. Turn this on to enable (legacy) docker
+  enabled: false
   apt_repo:
     key: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
     package_name: docker-ce
@@ -36,14 +38,6 @@ docker: "{{ docker_defaults | combine(docker_override, recursive=True) }}"
 
 docker_volumewait: /var/lib/docker
 
-# Set non_stock to True to override your distro's kernel
-kernel:
-  long_ver: 4.15.0-041500.201802011154
-  origin: http://kernel.ubuntu.com/~kernel-ppa/mainline
-  short_ver: "041500"
-  version: 4.15.0
-  non_stock: False
-
 sysctl:
   fs.inotify.max_user_instances: 256
   fs.inotify.max_user_watches: 131072
@@ -55,15 +49,18 @@ system_certs:
   - ca-root.pem
   - registry-cert.pem
   
-ubuntu_packages:
+ubuntu_package_defaults:
   - bash-completion
+  - cri-tools
   - jq
   - libpam-google-authenticator
+  - python3-pip
   - rsync
   - ssh-askpass
   - snmpd
   - thin-provisioning-tools
   - uuid-runtime
 ubuntu_package_additions: []
+ubuntu_packages: "{{ ubuntu_package_defaults | union(ubuntu_package_additions) }}"
 
 ubuntu_repo_uri: http://archive.ubuntu.com/ubuntu/

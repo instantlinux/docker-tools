@@ -1,12 +1,29 @@
 ---
 # main.yml
 
-# Set up all packages, volumes, security definitions and services
-#  for a docker swarm node
+# Set up packages, security definitions and services
+#  for a containerd/docker node
 
 - import_tasks: security.yml
 - import_tasks: repos.yml
-- include_tasks: kernel.yml
-  when: kernel.non_stock
-- import_tasks: packages.yml
+
+- name: Install system packages
+  ansible.builtin.package:
+    name: "{{ ubuntu_packages }}"
+
 - import_tasks: docker.yml
+  when: docker.enabled
+
+- name: Disable docker service
+  ansible.builtin.service:
+    name: docker
+    state: stopped
+    enabled: false
+  when: not docker.enabled
+
+- name: Sysctl tuning parameters
+  ansible.builtin.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_set: yes
+  with_dict: "{{ sysctl }}"

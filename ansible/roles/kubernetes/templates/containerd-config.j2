@@ -3,19 +3,30 @@
 #   Licensed under the Apache License, Version 2.0 (the "License");
 #   you may not use this file except in compliance with the License.
 {{ ansible_managed | comment }}
+{% if k8s.runtime == "docker" %}
 disabled_plugins = {{ containerd.disabled_plugins }}
-
-#root = "/var/lib/containerd"
+{% else %}
+disabled_plugins = []
+root = "{{ containerd.root }}"
 #state = "/run/containerd"
+
+{% if containerd.SystemdCgroup %}
+[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
+  SystemdCgroup = true
+{% endif -%}
+{% endif %}
+
 #subreaper = true
 #oom_score = 0
 
-#[grpc]
-#  address = "/run/containerd/containerd.sock"
-#  uid = 0
-#  gid = 0
+{% if containerd.grpc | length > 0 %}
+[grpc]
+{% for key, val in containerd.grpc.items() %}
+  {{ key }} = {{ val }}
+{% endfor %}
+{% endif -%}
 
-{%- if containerd.debug.enabled %}
+{% if containerd.debug.enabled %}
 [debug]
   address = "/run/containerd/debug.sock"
   uid = 0
@@ -23,7 +34,7 @@ disabled_plugins = {{ containerd.disabled_plugins }}
   level = "{{ containerd.debug.level }}"
 {% endif -%}
 
-{%- if containerd.cri_addon.enabled %}
+{% if containerd.cri_addon.enabled %}
 [plugins."{{ containerd.cri_addon.plugin }}"]
   sandbox_image = "{{ containerd.cri_addon.sandbox_image }}"
 {% endif -%}
