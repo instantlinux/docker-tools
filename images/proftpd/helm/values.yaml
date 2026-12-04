@@ -15,7 +15,7 @@ deployment:
   env:
     pasv_address: proftpd
     tz: UTC
-  # TODO change when aconcagua updated
+  # hostUsers has to be set if the attached volume is NFS
   hostUsers: true
   nodeSelector:
     service.proftpd: allow

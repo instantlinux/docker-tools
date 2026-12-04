@@ -8,7 +8,7 @@ deployment:
     notifycmd: 
     nut_debug_level: 0
     serial: mustbeset
-  # TODO not yet working with hostUsers: false
+  # The generic-device-plugin won't work with hostUsers=false
   hostUsers: true
   securityContext:
     allowPrivilegeEscalation: false
