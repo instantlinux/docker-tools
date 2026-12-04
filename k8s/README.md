@@ -19,10 +19,7 @@ See [How to use this](#how-to-use-this) below to get started.
 
 ### Features
 
-The ansible playbook deploys control-plane and worker instances with
-kubeadm, with full-disk LUKS encryption for local volumes. The Makefile
-in this directory adds these capabilities which aren't part of the
-kubeadm suite:
+The ansible playbook deploys control-plane and worker instances with kubeadm, with full-disk LUKS encryption for local volumes. Containerd is now the default runtime; docker-ce is optional and still supported. The Makefile in this directory adds these capabilities which aren't part of the kubeadm suite:
 
 * Direct-attached SSD local storage pools
 * Non-default namespace with its own service account (full permissions

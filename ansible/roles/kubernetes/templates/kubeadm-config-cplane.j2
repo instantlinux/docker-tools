@@ -14,7 +14,7 @@ localAPIEndpoint:
   advertiseAddress: {{ k8s.cplane_hostip }}
   bindPort: 6443
 nodeRegistration:
-  criSocket: {{ k8s.cri_socket }}
+  criSocket: {{ cri_socket }}
   imagePullPolicy: IfNotPresent
   imagePullSerial: true
   name: {{ ansible_fqdn }}
@@ -92,7 +92,7 @@ apiVersion: kubelet.config.k8s.io/v1beta1
 kind: KubeletConfiguration
 containerLogMaxFiles: 3
 containerLogMaxSize: 50Mi
-containerRuntimeEndpoint: {{ k8s.cri_socket }}
+containerRuntimeEndpoint: {{ cri_socket }}
 featureGates:
   # TODO remove when migrating off docker-ce - kubectl exec (SYS-705)
   ExtendWebSocketsToKubelet: false

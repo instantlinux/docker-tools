@@ -10,7 +10,7 @@
     state: unmounted
 
 - name: Reset Kubernetes component
-  command: kubeadm reset --force --cri-socket {{ k8s.cri_socket }}
+  command: kubeadm reset --force --cri-socket {{ cri_socket }}
   register: reset_cluster
 
 - name: Init Kubernetes cluster

@@ -22,3 +22,4 @@
     suites: [ "{{ ansible_facts['distribution_release'] }}" ]
     components: [ stable ]
     signed_by: "{{ docker.apt_repo.url }}/gpg"
+  when: docker.enabled

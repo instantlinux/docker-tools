@@ -8,6 +8,11 @@
     name: docker
     state: restarted
 
+- name: Reset docker permissions
+  service:
+    name: docker-permissions
+    state: restarted
+
 - name: Restart snmpd
   service:
     name: snmpd

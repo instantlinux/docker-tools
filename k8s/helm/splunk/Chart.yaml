@@ -19,6 +19,6 @@ version: 10.6.1-1
 appVersion: "10.6.1"
 dependencies:
 - name: chartlib
-  version: 0.26.11-1
+  version: 0.26.12
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux

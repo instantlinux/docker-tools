@@ -32,8 +32,6 @@ local_user_defaults:
     uid: 90
   - name: dovenull
     uid: 91
-  - name: haproxy
-    uid: 99
   - name: nexus
     uid: 200
   - name: grafana

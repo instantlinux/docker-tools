@@ -44,6 +44,13 @@ spec:
       {{- else }}
       automountServiceAccountToken: false
       {{- end }}
+      {{- if hasKey .pod "hostUsers" }}
+      hostUsers: {{ .pod.hostUsers }}
+      {{- else if and (not (hasKey .pod "hostNetwork"))
+        (or (not (hasKey .pod "podSecurityContext"))
+        (not (hasKey .pod.podSecurityContext "runAsUser"))) }}
+      hostUsers: false
+      {{- end }}
       {{- if (hasKey .pod "podSecurityContext") }}
         {{- $podctx := .pod.podSecurityContext -}}
         {{- if (hasKey $podctx "runAsUser") -}}
