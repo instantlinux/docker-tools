@@ -37,6 +37,11 @@ statefulset:
     requests:
       cpu: 300m
       memory: 128Mi
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ ALL ]
+      add: [ NET_RAW ]
 volumeMounts:
 - mountPath: /etc/mysql/my.cnf.d
   name: etc

@@ -21,6 +21,8 @@ docker_defaults:
     hosts:
     - tcp://0.0.0.0:2376
     - unix:///var/run/docker.sock
+    # turn iptables off if running k8s kubelet
+    iptables: true
     log-driver: json-file
     log-opts:
       max-size: 50m

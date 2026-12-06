@@ -17,6 +17,7 @@ deployment:
     ns_servers: blacklist-k8s.example.com
     rbl_domain: blacklist.example.com
     tz: UTC
+  hostUsers: false
   nodeSelector:
     service.blacklist: allow
   podSecurityContext:
@@ -24,6 +25,7 @@ deployment:
     fsGroup: 2035
   replicas: 2
   securityContext:
+    allowPrivilegeEscalation: true
     capabilities:
       drop: [ ALL ]
       add: [ NET_BIND_SERVICE, SYS_CHROOT ]
@@ -50,8 +52,7 @@ image:
 nameOverride: ""
 fullnameOverride: ""
 
-serviceAccount:
-  create: true
+serviceAccount: {}
 service:
   clusterIP: 10.101.1.10
   ports:

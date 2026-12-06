@@ -8,6 +8,7 @@ deployment:
     upload_max_size: 25M
   containerPorts:
   - containerPort: 8888
+  hostUser: false
   resources:
     limits:
       memory: 512Mi
