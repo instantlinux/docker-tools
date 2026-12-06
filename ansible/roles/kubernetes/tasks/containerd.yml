@@ -1,0 +1,42 @@
+---
+- name: Containerd config.toml
+  ansible.builtin.template:
+    src: containerd-config.j2
+    dest: /etc/containerd/config.toml
+  notify: Restart containerd
+
+- name: Configure crictl
+  ansible.builtin.copy:
+    content: |
+      runtime-endpoint: unix:///run/containerd/containerd.sock
+      image-endpoint: unix:///run/containerd/containerd.sock
+      timeout: 10
+      debug: false
+    dest: /etc/crictl.yaml
+    mode: 0644
+
+- name: Systemd override path for containerd.service
+  ansible.builtin.file:
+    dest: /etc/systemd/system/containerd.service.d
+    state: directory
+
+- name: Ensure containerd service waits for storage volume at boot
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/containerd.service.d/override.conf
+    content: |
+      [Unit]
+      RequiresMountsFor=/var/lib/containerd
+    mode: 0644
+
+- name: Ensure containers stop before volume unmounts at shutdown
+  ansible.builtin.template:
+    dest: /etc/systemd/system/crictl-stop.service
+    src: crictl-stop.j2
+    mode: 0644
+
+- name: Activate crictl-stop service
+  ansible.builtin.systemd:
+    daemon_reload: yes
+    enabled: yes
+    name: crictl-stop
+    state: started

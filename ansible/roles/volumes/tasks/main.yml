@@ -6,20 +6,14 @@
     name: "{{ ubuntu_packages }}"
   when: ansible_facts['os_family'] == 'Debian'
 
-- name: Create mount points
+- name: Create immutable mount points
   ansible.builtin.file:
     dest: "{{ item.value.path }}"
     state: directory
+    attributes: "+i"
+  when: item.value.path is not ansible.builtin.mount
   with_dict: "{{ luks_volumes | combine(network_mounts) |
                  combine(local_volumes) }}"
-
-- name: Make mount points immutable
-  ansible.builtin.shell: >
-    /bin/mountpoint {{ item.value.path }} ||
-    /usr/bin/chattr +i {{ item.value.path }}
-  with_dict: "{{ luks_volumes | combine(network_mounts) |
-                 combine(local_volumes) }}"
-  changed_when: False
 
 - name: Create volumes
   ansible.builtin.lvol:

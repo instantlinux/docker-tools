@@ -1,0 +1,20 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Run crictl cleanup before containerd stops
+After=containerd.service var-lib-kubelet.mount
+Before=kubelet.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+
+# Run at shutdown/reboot before stopping containerd.service
+ExecStop=/bin/sh -c \
+  'PODS=`/usr/bin/crictl --runtime-endpoint {{ cri_socket }} pods -q --state Ready` && \
+  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ cri_socket }} stopp && \
+  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ cri_socket }} rmp -f'
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

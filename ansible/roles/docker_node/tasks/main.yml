@@ -14,13 +14,24 @@
 - import_tasks: docker.yml
   when: docker.enabled
 
+# TODO - for some reason this doesn't work:
+#     enabled: "{{ not docker.enabled }}"
+#  so the temporary workaround is to add a when statement. Just delete
+#  these once everything's on containerd.
 - name: Disable docker service
   ansible.builtin.service:
     name: docker
-    state: stopped
+    state: "{{ 'started' if docker.enabled else 'stopped' }}"
+    enabled: false
+  notify: Reset docker permissions
+  when: not docker.enabled
+
+- name: Disable cri-docker service
+  ansible.builtin.service:
+    name: cri-docker
+    state: "{{ 'started' if docker.enabled else 'stopped' }}"
     enabled: false
   when: not docker.enabled
-  notify: Reset docker permissions
 
 - name: Sysctl tuning parameters
   ansible.builtin.sysctl:
