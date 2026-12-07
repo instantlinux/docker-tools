@@ -7,7 +7,7 @@ sources:
 - https://github.com/etcd-io/etcd
 type: application
 version: 3.6.16-2
-appVersion: "v3.6.16"
+appVersion: "v3.6.17"
 dependencies:
 - name: chartlib
   version: 0.26.11-1

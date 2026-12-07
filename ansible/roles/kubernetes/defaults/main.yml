@@ -53,7 +53,7 @@ containerd: "{{ containerd_defaults | combine(containerd_override,
   recursive=true) }}"
 
 cri_dockerd:
-  version: v0.4.10
+  version: v0.4.11
 
 oidc:
   client_id: client-not-yet-set

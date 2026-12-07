@@ -45,7 +45,7 @@ gateways:
   nodeport_http: 30080
   nodeport_https: 30443
 gdPlugin:
-  version: 0.2.0
+  version: generic-device-plugin-0.2.0
   # This enables connection to APC UPS devices; use 'lsusb' to find the
   # vendor and product ID for yours if you want to enable other usb devices
   logLevel: info

@@ -5,8 +5,8 @@ home: https://github.com/instantlinux/docker-tools
 sources:
 - https://github.com/instantlinux/docker-tools
 type: application
-version: 3.98.1
-appVersion: "3.98.1"
+version: 3.99.0
+appVersion: "3.99.0"
 dependencies:
 - name: chartlib
   version: 0.26.11-2

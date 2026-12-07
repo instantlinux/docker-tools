@@ -7,7 +7,7 @@ sources:
 - https://github.com/vdukhovni/postfix
 type: application
 version: 3.11.7
-appVersion: "3.11.7-r0"
+appVersion: "3.11.8-r0"
 dependencies:
 - name: chartlib
   version: 0.1.11

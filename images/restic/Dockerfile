@@ -9,7 +9,7 @@ LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
     org.label-schema.vcs-ref=$VCS_REF \
     org.label-schema.vcs-url=https://github.com/instantlinux/docker-tools
 
-ARG RESTIC_VERSION=0.18.1-r9
+ARG RESTIC_VERSION=0.20.0-r0
 ARG UID=2006
 ENV TZ=UTC
 
