@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -46,7 +46,7 @@ ENV AIRLINK_HOST= \
     WX_ROOT=/home/weewx/weewx-data \
     WX_USER=weewx
 
-ARG WEEWX_VERSION=5.5.2
+ARG WEEWX_VERSION=5.6.0
 ARG WEEGREEN_VERSION=v0.12
 ARG AIRLINK_VERSION=v4.1.1
 ARG WX_GROUP=dialout

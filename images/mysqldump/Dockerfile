@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -22,7 +22,7 @@ ENV HOUR=3 MINUTE=30 \
     TZ=UTC
 ARG UID=2033
 ARG BACKUP_GID=34
-ARG CLIENT_VERSION=11.8.9-r0
+ARG CLIENT_VERSION=11.8.10-r0
 
 COPY *.sh /usr/local/bin/
 RUN RMGROUP=$(grep :$BACKUP_GID: /etc/group | cut -d: -f 1) && \

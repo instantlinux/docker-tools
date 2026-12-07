@@ -1,4 +1,4 @@
-FROM instantlinux/postfix:3.11.7-r0
+FROM instantlinux/postfix:3.11.8-r0
 
 ARG BUILD_DATE
 ARG VCS_REF
@@ -30,9 +30,7 @@ RUN cd /tmp && \
       wget -q https://dl-cdn.alpinelinux.org/alpine/v3.11/main/armv7/procmail-$PROCMAIL_VERSION.apk ;; \
     *) echo Unrecognized ${TARGETPLATFORM} ;; \
     esac && \
-    echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    apk add -u --no-cache dovecot@edge=$DOVECOT_VERSION dovecot-ldap@edge=$DOVECOT_VERSION && \
+    apk add -u --no-cache dovecot=$DOVECOT_VERSION dovecot-ldap=$DOVECOT_VERSION && \
     apk add --allow-untrusted procmail-$PROCMAIL_VERSION.apk && \
     cd /usr/local/bin && \
     wget -q https://raw.githubusercontent.com/dovecot/core/release-2.4.1/doc/mkcert.sh && \

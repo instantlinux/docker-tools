@@ -6,8 +6,8 @@ sources:
 - https://github.com/restic/restic
 - https://github.com/instantlinux/docker-tools
 type: application
-version: 0.18.1-12
-appVersion: "0.18.1-r9"
+version: 0.120.0
+appVersion: "0.20.0-r0"
 dependencies:
 - name: chartlib
   version: 0.26.12

@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -8,7 +8,7 @@ LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
     org.label-schema.name=dhcpd-dns-pxe \
     org.label-schema.vcs-ref=$VCS_REF \
     org.label-schema.vcs-url=https://github.com/instantlinux/docker-tools
-ARG KEA_VERSION=3.0.3-r0
+ARG KEA_VERSION=3.2.1-r1
 ARG DNSMASQ_VERSION=2.93-r0
 ARG UID=2034
 ENV DB_HOST=db00 \
@@ -39,10 +39,8 @@ ENV DB_HOST=db00 \
     TFTP_SERVER=self \
     TZ=UTC
 
-RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    adduser -DH -u $UID -g "dnsmasq and kea" -s /bin/nologin dnsmasq && \
-    apk add -u --no-cache kea=$KEA_VERSION dnsmasq@edge=$DNSMASQ_VERSION \
+RUN adduser -DH -u $UID -g "dnsmasq and kea" -s /bin/nologin dnsmasq && \
+    apk add -u --no-cache kea=$KEA_VERSION dnsmasq=$DNSMASQ_VERSION \
       kea-admin kea-hook-mysql libcap mariadb-client && \
     setcap 'cap_net_bind_service=+ep' /usr/sbin/dnsmasq \
       'cap_net_bind_service,cap_net_raw=+ep' /usr/sbin/kea-dhcp4 && \

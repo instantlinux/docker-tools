@@ -50,7 +50,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | gitea | ** | self-hosted git repo with many github features |
 | jira | 9.12.1 | ticket tracking |
 | mariadb-galera | [![](https://img.shields.io/docker/v/instantlinux/mariadb-galera?sort=date)](https://hub.docker.com/r/instantlinux/mariadb-galera "Version badge") | automatic cluster setup|
-| nexus | 3.98.1 | binary repo with docker registry |
+| nexus | 3.99.0 | binary repo with docker registry |
 | synapse | v1.165.0 | self-hosted team chat |
 | updater | ** | tool that updates this repo for [inventory.md](lib/build/inventory.md) |
 | wordpress | ** | |
@@ -68,7 +68,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | grafana | 13.2.4 | monitoring dashboard with prometheus-based alerting |
 | guacamole | 1.6.0 | authenticated remote-desktop server |
 | haproxy-keepalived | [![](https://img.shields.io/docker/v/instantlinux/haproxy-keepalived?sort=date)](https://hub.docker.com/r/instantlinux/haproxy-keepalived "Version badge") | load balancer |
-| headscale | v0.29.7 | tailscale-compatible VPN control-plane |
+| headscale | v0.29.8 | tailscale-compatible VPN control-plane |
 | mysqldump | [![](https://img.shields.io/docker/v/instantlinux/mysqldump?sort=date)](https://hub.docker.com/r/instantlinux/mysqldump "Version badge") | per-database alternative to xtrabackup |
 | nagios | [![](https://img.shields.io/docker/v/instantlinux/nagios?sort=date)](https://hub.docker.com/r/instantlinux/nagios "Version badge") | Nagios Core v4 for monitoring |
 | nagiosql | [![](https://img.shields.io/docker/v/instantlinux/nagiosql?sort=date)](https://hub.docker.com/r/instantlinux/nagiosql "Version badge") | NagiosQL for configuring Nagios Core v4 |
@@ -83,7 +83,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | samba | [![](https://img.shields.io/docker/v/instantlinux/samba?sort=date)](https://hub.docker.com/r/instantlinux/samba "Version badge") | file server |
 | samba-dc | [![](https://img.shields.io/docker/v/instantlinux/samba-dc?sort=date)](https://hub.docker.com/r/instantlinux/samba-dc "Version badge") | Active-Directory compatible domain controller |
 | [secondshot](https://github.com/instantlinux/secondshot) | [![](https://img.shields.io/docker/v/instantlinux/secondshot?sort=date)](https://hub.docker.com/r/instantlinux/secondshot "Version badge") | rsnapshot-based backups |
-| splunk | 10.6.1 | the free version |
+| splunk | 10.6.2 | the free version |
 | vaultwarden | ** | BitWarden-compatible self-hosted backend |
 | virt-manager | ** | GUI and CLI for QEMU/KVM virtual machines |
 
@@ -95,7 +95,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | dovecot | [![](https://img.shields.io/docker/v/instantlinux/dovecot?sort=date)](https://hub.docker.com/r/instantlinux/dovecot "Version badge") | imapd server |
 | postfix | [![](https://img.shields.io/docker/v/instantlinux/postfix?sort=date)](https://hub.docker.com/r/instantlinux/postfix "Version badge") | compact general-purpose image in 11MB |
 | postfix-python | [![](https://img.shields.io/docker/v/instantlinux/postfix-python?sort=date)](https://hub.docker.com/r/instantlinux/postfix-python "Version badge") | postfix with spam-control scripts |
-| snappymail | v2.38.2 | webmail, forked from rainloop imapd-client server |
+| snappymail | v3.2.1 | webmail, forked from rainloop imapd-client server |
 | spamassassin | [![](https://img.shields.io/docker/v/instantlinux/spamassassin?sort=date)](https://hub.docker.com/r/instantlinux/spamassassin "Version badge") | spam control daemon |
 
 **Entertainment**
@@ -105,7 +105,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | davite | [![](https://img.shields.io/docker/v/instantlinux/davite?sort=date)](https://hub.docker.com/r/instantlinux/davite "Version badge") | party-invites manager like eVite |
 | immich | v3.3.0 | immich self-hosted photo/video manager |
 | mythtv-backend | [![](https://img.shields.io/docker/v/instantlinux/mythtv-backend?sort=date)](https://hub.docker.com/r/instantlinux/mythtv-backend "Version badge") | MythTV backend |
-| OwnTone | 29.3 | iTunes server (formerly forked-daapd) |
+| OwnTone | 29.4 | iTunes server (formerly forked-daapd) |
 | weewx | [![](https://img.shields.io/docker/v/instantlinux/weewx?sort=date)](https://hub.docker.com/r/instantlinux/weewx "Version badge") | Weather station software (Davis VantagePro2 etc.) |
 
 ### Credits

@@ -95,4 +95,4 @@ prometheus:
 alertmanager:
   enabled: true
   image:
-    tag: v0.35.0
+    tag: v0.35.1

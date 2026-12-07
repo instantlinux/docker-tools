@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -36,16 +36,12 @@ ENV ACTIONS= \
 HEALTHCHECK CMD upsc $NAME@localhost:3493 2>&1|grep -q stale && \
     killall -TERM upsmon || true
 
-RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/community" \
-      >> /etc/apk/repositories && \
-    echo "@edgemain https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    adduser -DH -g nut -h /var/lib/nut -u $UID -s /sbin/nologin nut && \
+RUN adduser -DH -g nut -h /var/lib/nut -u $UID -s /sbin/nologin nut && \
     addgroup root nut && \
     apk add --no-cache dash && \
-    apk add -u --no-cache nut@edge=$NUT_VERSION \
-      busybox curl linux-pam libcrypto3 libexpat libssl3 libusb musl@edgemain \
-      net-snmp-libs util-linux musl-utils@edgemain nghttp2-libs && \
+    apk add -u --no-cache nut=$NUT_VERSION \
+      busybox curl linux-pam libcrypto3 libexpat libssl3 libusb musl \
+      net-snmp-libs util-linux musl-utils nghttp2-libs && \
     chown -R root:$UID /run /etc/nut && chmod 2770 /run /etc/nut
 
 EXPOSE 3493

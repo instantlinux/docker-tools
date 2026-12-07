@@ -7,9 +7,9 @@ sources:
 - https://github.com/ddclient/ddclient/
 type: application
 version: 4.0.0-3
-appVersion: "4.0.0-r2"
+appVersion: "4.0.0-r3"
 dependencies:
 - name: chartlib
-  version: 0.26.11-2
+  version: 0.26.12
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux

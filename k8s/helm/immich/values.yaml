@@ -156,7 +156,7 @@ configmap:
 valkey:
   enabled: true
   image:
-    tag: 9.2-alpine
+    tag: 9.2.1-alpine
 
 postgres:
   enabled: true
