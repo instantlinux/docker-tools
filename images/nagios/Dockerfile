@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -29,15 +29,13 @@ RUN addgroup -g $NAGIOS_GID nagios && \
     adduser -g www-data -u $WWW_UID -DSH -h /var/www www-data && \
     adduser -G nagios -g "Nagios Server" -DSH -h /var/nagios -u $NAGIOS_UID \
       nagios && \
-    echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    apk add -u --no-cache nagios@edge=$NAGIOS_VERSION nagios-web \
+    apk add -u --no-cache nagios=$NAGIOS_VERSION nagios-web \
       nagios-plugins-all=$PLUGINS_VERSION \
       nagios-plugins-mysql=$PLUGINS_VERSION \
       nrpe-plugin bash curl fcgiwrap file mariadb-client nginx openssl \
       perl-crypt-x509 perl-libwww perl-text-glob perl-timedate \
       php83 php83-fpm py3-pip py3-pymysql python3 ssmtp tzdata \
-      samba-client@edge && \
+      samba-client && \
     apk upgrade && \
     addgroup nginx nagios && \
     chmod u+s /usr/lib/nagios/plugins/check_ping && \

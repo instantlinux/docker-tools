@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -17,10 +17,8 @@ ENV CONFIG_FILE=/etc/samba/smb.conf \
     TZ=UTC \
     WORKGROUP=WORKGROUP
 
-RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    apk add -u --no-cache samba@edge=$SAMBA_VERSION shadow tzdata \
-      libcrypto3 libssl3 cups-libs@edge musl@edge musl-utils@edge
+RUN apk add -u --no-cache samba=$SAMBA_VERSION shadow tzdata \
+      libcrypto3 libssl3 cups-libs
 
 VOLUME /etc/samba/conf.d /var/log/samba
 EXPOSE 137-138/udp 139 445

@@ -16,7 +16,7 @@
 #
 #   TODO - pythonize
 
-[ -z "$ALPINE_VERSION" ] && ALPINE_VERSION=3.24
+[ -z "$ALPINE_VERSION" ] && ALPINE_VERSION=3.25
 [ -z "$UBUNTU_VERSION" ] && UBUNTU_VERSION=resolute
 [ -z "$REPO_PATH" ]      && REPO_PATH=~/docker
 

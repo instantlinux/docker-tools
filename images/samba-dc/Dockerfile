@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -29,15 +29,12 @@ ARG SAMBA_VERSION=4.23.10-r0
 
 COPY *.conf.j2 /root/
 COPY entrypoint.sh /usr/local/bin/
-RUN echo "@edge https://dl-cdn.alpinelinux.org/alpine/edge/main" \
-      >> /etc/apk/repositories && \
-    apk add -u --no-cache krb5 ldb-tools samba-dc@edge=$SAMBA_VERSION \
-      cups-libs@edge ldb-tools@edge \
-      samba-winbind-clients@edge=$SAMBA_VERSION tdb bind bind-libs bind-tools \
+RUN apk add -u --no-cache krb5 ldb-tools samba-dc=$SAMBA_VERSION \
+      cups-libs ldb-tools \
+      samba-winbind-clients=$SAMBA_VERSION tdb bind bind-libs bind-tools \
       libcrypto3 libxml2 tzdata py3-cryptography py3-setuptools py3-pip && \
     pip install jinjanator --break-system-packages && \
-    # TODO restore when 4.23.10+ appears in alpine main
-    # apk del py3-pip && \
+    apk del py3-pip && \
     chmod 0755 /usr/local/bin/entrypoint.sh
 
 VOLUME /etc/samba /var/lib/samba
