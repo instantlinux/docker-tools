@@ -11,6 +11,8 @@
   ansible.builtin.package:
     name: "{{ ubuntu_packages }}"
 
+- import_tasks: containerd.yml
+
 - import_tasks: docker.yml
   when: docker.enabled
 

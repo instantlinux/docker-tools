@@ -38,8 +38,6 @@ local_user_defaults:
     uid: 472
   - name: synapse
     uid: 991
-  - name: guacamole
-    uid: 1001
   - name: jira
     uid: 2001
   - name: vaultwarden

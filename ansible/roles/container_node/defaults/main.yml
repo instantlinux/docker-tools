@@ -1,6 +1,25 @@
 ---
 # defaults
 
+containerd_override: {}
+containerd_defaults:
+  disabled_plugins: []
+  cri_addon:
+    enabled: false
+    plugin: io.containerd.grpc.v1.cri
+    sandbox_image: registry.k8s.io/pause:3.10.2
+  crictl: true
+  debug:
+    enabled: false
+    level: info
+  grpc: {}
+  root: /var/lib/containerd
+  socket: unix:///run/containerd/containerd.sock
+  SystemdCgroup: true
+
+containerd: "{{ containerd_defaults | combine(containerd_override,
+  recursive=true) }}"
+
 docker_defaults:
   # Containerd is always installed. Turn this on to enable (legacy) docker
   enabled: false
@@ -16,6 +35,10 @@ docker_defaults:
   compose:
     sha256: acfa66dba77dac9635ff9b195ccea81768eb009ce9c9f1181c000eb95effb963
     version: 1.15.0
+  containerd:
+    disabled_plugins: ["cri"]
+    root: ''
+    SystemdCgroup: false
   local_volumes: /var/lib/docker/volumes
   options:
     hosts:
@@ -53,7 +76,6 @@ system_certs:
   
 ubuntu_package_defaults:
   - bash-completion
-  - cri-tools
   - jq
   - libpam-google-authenticator
   - python3-pip

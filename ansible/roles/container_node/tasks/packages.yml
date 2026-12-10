@@ -5,6 +5,6 @@
   ansible.builtin.package:
     name: "{{ ubuntu_packages }}"
 
-- name: Install local additions
+- name: Install containerd
   ansible.builtin.package:
-    name: "{{ ubuntu_package_additions }}"
+    name: "{{ 'containerd.io' if docker.enabled else 'containerd' }}"

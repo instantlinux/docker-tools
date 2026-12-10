@@ -46,12 +46,18 @@
   become: True
   force_handlers: True
   vars:
+    containerd_override:
+      cri_addon:
+        enabled: true
+    k8s_p_override:
+      cplane: True
+      runtime: containerd
     volume_last_mount: /var/lib/containerd
   roles:
   - { role: users, tags: users }
   - { role: network, tags: network }
   - { role: volumes, tags: volumes }
-  - { role: container-node, tags: docker }
+  - { role: container_node, tags: docker }
   - { role: monitoring_agent, tags: nagios }
   - { role: ntp, tags: ntp }
   - { role: kubernetes, tags: kubernetes }
