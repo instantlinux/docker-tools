@@ -1,12 +1,34 @@
-#! /bin/bash
+#! /bin/bash -e
 {{ ansible_managed | comment }}
+
+dismount_masterkey() {
+  umount {{ masterkey.path }}
+}
+
 KEYDIR={{ masterkey.path }}/keys/`hostname -s`
+trap dismount_masterkey ERR
+
 [ -d $KEYDIR ] || mount {{ masterkey.path }}
 {% for vol, opts in luks_volumes.items()|sort %}
-cryptsetup luksOpen /dev/{{ opts.vg }}/{{ vol }} luks-{{ vol
+cryptsetup status luks-{{ vol }} >/dev/null || \
+  cryptsetup luksOpen /dev/{{ opts.vg }}/{{ vol }} luks-{{ vol
       }} --key-file $KEYDIR/{{ vol }}
 {% endfor %}
 for VOL in `grep mapper/luks /etc/fstab | awk {'print $2'}`; do
-  mount $VOL
+{% if volume_last_mount | length > 0 %}
+  [ "$VOL" == "{{ volume_last_mount }}" ] && continue
+{% endif %}
+  mountpoint -q $VOL || mount $VOL
 done
-umount {{ masterkey.path }}
+{% if volume_last_mount | length > 0 %}
+# Make a service (e.g. containerd) wait until all the others are mounted
+mountpoint -q {{ volume_last_mount }} || mount {{ volume_last_mount }}
+{%- endif %}
+
+{% if volume_mount_lockfile | length > 0 %}
+# Don't rely on systemd: prevent containerd from starting until this
+#  lockfile is present
+date > {{ volume_mount_lockfile }}
+{% endif %}
+
+dismount_masterkey

@@ -12,8 +12,13 @@
     state: directory
     attributes: "+i"
   when: item.value.path is not ansible.builtin.mount
+  register: errmsg
   with_dict: "{{ luks_volumes | combine(network_mounts) |
                  combine(local_volumes) }}"
+  failed_when:
+  - errmsg is failed
+  - "'chattr: Operation not supported while reading flags' not in (
+      errmsg.details | default(''))"
 
 - name: Create volumes
   ansible.builtin.lvol:

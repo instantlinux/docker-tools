@@ -1,4 +1,4 @@
-FROM haproxy:3.4.6-alpine
+FROM haproxy:3.5.0-alpine
 ARG BUILD_DATE
 ARG VCS_REF
 LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
@@ -9,7 +9,7 @@ LABEL org.opencontainers.image.authors="Rich Braun docker@instantlinux.net" \
     org.label-schema.vcs-ref=$VCS_REF \
     org.label-schema.vcs-url=https://github.com/instantlinux/docker-tools
 
-ARG KEEPALIVED_VERSION=2.3.4-r2
+ARG KEEPALIVED_VERSION=2.4.3-r0
 ARG UID=99
 ENV KEEPALIVE_CONFIG_ID=main \
     PORT_HAPROXY_STATS=18080 \

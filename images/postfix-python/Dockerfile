@@ -20,8 +20,8 @@ ENV BLACKLIST_USER_SECRETNAME=mysql-blacklist-user \
     INBOUND_RELAY="by mail.mydomain.com" \
     SPAMLIMIT=12 \
     SPAMC_HOST=spamassassin
-ARG GETPIP_SHA=6ed6e98282a504ee0a6632856e16c39f222d313fc38be33de216d4afb6ac12f7
-ARG GETPIP_URI=https://bootstrap.pypa.io/pip/3.8/get-pip.py
+ARG GETPIP_SHA=93ac4b816cb62d2f1cd91c53adcc27ee4a2f33fe89cb9e84e2c90b6875a5475f
+ARG GETPIP_URI=https://bootstrap.pypa.io/pip/3.9/get-pip.py
 ARG PYTHON_PIP_VERSION=25.0.1
 
 COPY requirements.txt /root/

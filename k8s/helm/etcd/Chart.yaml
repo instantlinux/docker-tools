@@ -7,8 +7,8 @@ sources:
 - https://github.com/etcd-io/etcd
 type: application
 version: 3.6.17
-appVersion: "v3.6.17"
+appVersion: "v3.6.16"
 dependencies:
 - name: chartlib
-  version: 0.26.12
+  version: 0.26.11-1
   repository: oci://ghcr.io/instantlinux/charts

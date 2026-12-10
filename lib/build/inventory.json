@@ -35,13 +35,13 @@
     "yadopt": {"version": "2026.9.26", "paths": ["lib/build/updater/requirements.txt"]}
   },
   "images": {
-    "alpine": {"version": "3.24", "paths": ["images/data-sync/Dockerfile","images/ddclient/Dockerfile","images/dhcpd-dns-pxe/Dockerfile","images/ez-ipupdate/Dockerfile","images/git-dump/Dockerfile","images/git-pull/Dockerfile","images/il-v1/Dockerfile","images/mysqldump/Dockerfile","images/nagios/Dockerfile","images/nagiosql/Dockerfile","images/nut-upsd/Dockerfile","images/openldap/Dockerfile","images/postfix/Dockerfile","images/proftpd/Dockerfile","images/rest-server/Dockerfile","images/restic/Dockerfile","images/rsyslogd/Dockerfile","images/samba-dc/Dockerfile","images/samba/Dockerfile","images/squirrelmail/Dockerfile","images/vsftpd/Dockerfile","images/weewx/Dockerfile"]},
+    "alpine": {"version": "3.25", "paths": ["images/data-sync/Dockerfile","images/ddclient/Dockerfile","images/dhcpd-dns-pxe/Dockerfile","images/ez-ipupdate/Dockerfile","images/git-dump/Dockerfile","images/git-pull/Dockerfile","images/il-v1/Dockerfile","images/mysqldump/Dockerfile","images/nagios/Dockerfile","images/nagiosql/Dockerfile","images/nut-upsd/Dockerfile","images/openldap/Dockerfile","images/postfix/Dockerfile","images/proftpd/Dockerfile","images/rest-server/Dockerfile","images/restic/Dockerfile","images/rsyslogd/Dockerfile","images/samba-dc/Dockerfile","images/samba/Dockerfile","images/squirrelmail/Dockerfile","images/vsftpd/Dockerfile","images/weewx/Dockerfile"]},
     "docker": {"version": "29.10.1", "paths": [".image-gitlab-ci.yml", ".gitlab-ci.yml"]},
     "dxflrs/garage": {"version": "v2.6.0", "paths": ["services/Makefile"]},
     "genebit/garage-webui": {"version": "1.2.0", "paths": ["services/Makefile"]},
     "guacamole/guacd": {"version": "1.6.0", "paths": ["k8s/helm/guacamole/values.yaml"]},
     "guacamole/guacamole": {"version": "1.6.0", "paths": ["k8s/helm/guacamole/values.yaml"]},
-    "instantlinux/haproxy-keepalived": {"version": "3.4.4-alpine-2.3.4-r2", "paths": ["services/Makefile"]},
+    "instantlinux/haproxy-keepalived": {"version": "3.5.0-alpine-2.4.3-r0", "paths": ["services/Makefile"]},
     "quay.io/keycloak/keycloak": {"version": "26.8.2", "paths": ["services/Makefile"]},
     "mariadb": {"version": "13.0.2", "paths": ["images/dhcpd-dns-pxe/helm/values.yaml", "services/Makefile"]},
     "instantlinux/nagios": {"version": "4.5.14-2.5", "paths": ["services/Makefile"]},
@@ -79,7 +79,7 @@
     "cni": {"role": "kubernetes", "version": "1.9.1-1.1", "paths": ["ansible/roles/kubernetes/defaults/main.yml"]},
     "coredns": {"role": "kubernetes", "version": "v1.15.0", "paths": ["ansible/roles/kubernetes/defaults/main.yml"]},
     "docker-ce": {"role": "docker_node", "version": "5:29.10.1-1~ubuntu.26.04~resolute", "paths": ["ansible/roles/docker_node/defaults/main.yml"]},
-    "kubernetes": {"role": "kubernetes", "version": "1.37.3", "paths": ["ansible/roles/kubernetes/defaults/main.yml"]},
+    "kubernetes": {"role": "kubernetes", "version": "1.37.4", "paths": ["ansible/roles/kubernetes/defaults/main.yml"]},
     "pause": {"role": "kubernetes", "version": "3.10.2", "paths": ["ansible/roles/kubernetes/defaults/main.yml"]}
   },
   "github-imports": {
@@ -91,7 +91,7 @@
     "squat/generic-device-plugin": {"version": "generic-device-plugin-0.2.0", "paths": ["k8s/helm/infra/values.yaml"]},
     "helm/helm": {"version": "v4.3.3", "paths": ["k8s/Makefile.versions"]},
     "kubernetes/kube-state-metrics": {"version": "v2.20.0", "paths": ["k8s/Makefile.versions"]},
-    "kubernetes/node-local-dns": {"version": "v1.38.0-beta.0", "paths": ["k8s/Makefile.versions"]},
+    "kubernetes/node-local-dns": {"version": "v1.37.4", "paths": ["k8s/Makefile.versions"]},
     "getsops/sops": {"version": "v3.13.3", "paths": ["k8s/Makefile.versions"]},
     "chaunceygardiner/weewx-airlink": {"version": "v4.1.1", "paths": ["images/weewx/Dockerfile"]}
   },

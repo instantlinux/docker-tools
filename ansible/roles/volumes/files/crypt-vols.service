@@ -1,10 +1,11 @@
 [Unit]
 Description=Activate crypt volumes
+DefaultDependencies=no
 Conflicts=shutdown.target
 Wants=network-online.target
 After=local-fs.target snmpd.service network.target network-online.target
 ConditionPathExists=/etc/fstab
-Before=docker.service
+Before=containerd.service
 
 [Service]
 Type=oneshot
