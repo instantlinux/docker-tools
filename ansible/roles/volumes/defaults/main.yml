@@ -23,6 +23,8 @@ local_volumes:
     type: tmpfs
 
 local_k8s_root: /var/lib/docker/k8s-volumes
+volume_last_mount: ''
+volume_mount_lockfile: /run/lock/crypt-vols-completed
 
 # Swap
 swap_vol_defaults:

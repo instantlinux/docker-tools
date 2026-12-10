@@ -56,6 +56,21 @@
 - include_tasks: cri-dockerd.yml
   when: k8s.runtime == "docker"
 
+# TODO eliminate
+- name: Disable cri-docker service
+  ansible.builtin.service:
+    name: cri-docker
+    state: "{{ 'started' if docker.enabled else 'stopped' }}"
+    enabled: false
+  when: not docker.enabled
+
+- name: Disable cri-docker socket
+  ansible.builtin.systemd:
+    name: cri-docker.socket
+    state: "{{ 'started' if docker.enabled else 'stopped' }}"
+    enabled: false
+  when: not docker.enabled
+
 - name: Set up control plane
   include_tasks: cplane.yml
   when: k8s.cplane

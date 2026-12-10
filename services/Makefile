@@ -15,7 +15,7 @@ endif
 # Versions - for images launched by docker-compose
 export    VERSION_GARAGE ?= v2.6.0
 export VERSION_GAR_WEBUI ?= 1.2.0
-export     VERSION_HA_KA ?= 3.4.4-alpine-2.3.4-r2
+export     VERSION_HA_KA ?= 3.4.6-alpine-2.3.4-r2
 export     VERSION_KC_DB ?= 11.8.9
 export  VERSION_KEYCLOAK ?= 26.8.2
 export    VERSION_NAGIOS ?= 4.5.14-2.5

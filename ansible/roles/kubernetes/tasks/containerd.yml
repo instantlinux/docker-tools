@@ -25,7 +25,12 @@
     dest: /etc/systemd/system/containerd.service.d/override.conf
     content: |
       [Unit]
-      RequiresMountsFor=/var/lib/containerd
+      RequiresMountsFor={{ containerd.root }}
+
+      [Service]
+      ExecStart=
+      ExecStart=sh -c "while [ ! -s {{ volume_mount_lockfile }}; do \
+        sleep 1; done && /usr/bin/containerd"
     mode: 0644
 
 - name: Ensure containers stop before volume unmounts at shutdown

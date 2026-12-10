@@ -26,13 +26,6 @@
   notify: Reset docker permissions
   when: not docker.enabled
 
-- name: Disable cri-docker service
-  ansible.builtin.service:
-    name: cri-docker
-    state: "{{ 'started' if docker.enabled else 'stopped' }}"
-    enabled: false
-  when: not docker.enabled
-
 - name: Sysctl tuning parameters
   ansible.builtin.sysctl:
     name: "{{ item.key }}"

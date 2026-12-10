@@ -53,6 +53,7 @@ if [ "$DHCP_ENABLE" == yes ]; then
                     -n $DB_NAME -u $DB_USER -p "$DB_PASS"
     fi
   fi
+  kea-admin db-upgrade mysql -h $DB_HOST -n $DB_NAME -u $DB_USER -p "$DB_PASS"
   kea-dhcp4 -c /etc/kea/kea.conf &
 fi
 

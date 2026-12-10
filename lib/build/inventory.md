@@ -29,13 +29,13 @@
 |  | PyYAML | 6.0.4 |  |
 |  | weewx | 5.6.0 |  |
 |  | yadopt | 2026.9.26 |  |
-| images | alpine | 3.24 |  |
+| images | alpine | 3.25 |  |
 |  | docker | 29.10.1 |  |
 |  | dxflrs/garage | v2.6.0 |  |
 |  | genebit/garage-webui | 1.2.0 |  |
 |  | guacamole/guacd | 1.6.0 |  |
 |  | guacamole/guacamole | 1.6.0 |  |
-|  | instantlinux/haproxy-keepalived | 3.4.4-alpine-2.3.4-r2 |  |
+|  | instantlinux/haproxy-keepalived | 3.5.0-alpine-2.4.3-r0 |  |
 |  | quay.io/keycloak/keycloak | 26.8.2 |  |
 |  | mariadb | 13.0.2 |  |
 |  | instantlinux/nagios | 4.5.14-2.5 |  |
@@ -69,7 +69,7 @@
 | ansible-applied | cni | 1.9.1-1.1 |  |
 |  | coredns | v1.15.0 |  |
 |  | docker-ce | 5:29.10.1-1~ubuntu.26.04~resolute |  |
-|  | kubernetes | 1.37.3 |  |
+|  | kubernetes | 1.37.4 |  |
 |  | pause | 3.10.2 |  |
 | github-imports | cert-manager/cert-manager | v1.21.3 |  |
 |  | Mirantis/cri-dockerd | v0.4.11 |  |
@@ -79,7 +79,7 @@
 |  | squat/generic-device-plugin | generic-device-plugin-0.2.0 |  |
 |  | helm/helm | v4.3.3 |  |
 |  | kubernetes/kube-state-metrics | v2.20.0 |  |
-|  | kubernetes/node-local-dns | v1.38.0-beta.0 |  |
+|  | kubernetes/node-local-dns | v1.37.4 |  |
 |  | getsops/sops | v3.13.3 |  |
 |  | chaunceygardiner/weewx-airlink | v4.1.1 |  |
 | manual-checks | mariadb-galera | 12.3.3 |  |

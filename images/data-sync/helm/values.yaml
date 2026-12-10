@@ -138,7 +138,6 @@ configmap:
 
       auto   = true
       batch  = true
-      confirmbigdel = true
       # SYS-400 overall performance is absolutely awful without this
       fastercheckUNSAFE = true
 

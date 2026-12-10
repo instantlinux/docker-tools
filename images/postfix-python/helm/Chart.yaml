@@ -6,7 +6,7 @@ sources:
 - https://github.com/instantlinux/docker-tools
 - https://github.com/vdukhovni/postfix
 type: application
-version: 3.11.7
+version: 3.11.8
 appVersion: "3.11.8-r0"
 dependencies:
 - name: chartlib
