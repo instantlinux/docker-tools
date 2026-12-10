@@ -7,8 +7,7 @@
 - name: Change defaults if docker-ce is enabled
   ansible.builtin.set_fact:
     containerd_defaults: "{{ containerd_defaults | combine(
-      {'crictl': false, 'disabled_plugins': ['cri'], 'root': '',
-       'SystemdCgroup': false})}}"
+      docker_defaults.containerd) }}"
   when: docker.enabled
 
 - name: Containerd config.toml

@@ -36,6 +36,7 @@ docker_defaults:
     sha256: acfa66dba77dac9635ff9b195ccea81768eb009ce9c9f1181c000eb95effb963
     version: 1.15.0
   containerd:
+    crictl: false
     disabled_plugins: ["cri"]
     root: ''
     SystemdCgroup: false
