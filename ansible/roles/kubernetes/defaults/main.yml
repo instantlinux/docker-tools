@@ -30,27 +30,13 @@ k8s_defaults:
   version: 1.37.4
   coredns_version: v1.15.0
   cni_version: 1.9.1-1.1
+k8s_p_override: {}
 k8s_override: {}
-k8s: "{{ k8s_defaults | combine(k8s_override) }}"
+k8s: "{{ (k8s_defaults | combine(k8s_p_override, recursive=True)) | 
+      combine(k8s_override, recursive=True) }}"
 
 cri_socket: "{{ 'unix:///run/containerd/containerd.sock'
   if k8s.runtime == 'containerd' else 'unix:///var/run/docker.sock' }}"
-
-containerd_override: {}
-containerd_defaults:
-  disabled_plugins: ["cri"]
-  cri_addon:
-    enabled: false
-    plugin: io.containerd.grpc.v1.cri
-    sandbox_image: registry.k8s.io/pause:3.10.2
-  debug:
-    enabled: false
-    level: info
-  grpc: {}
-  root: /var/lib/containerd
-  SystemdCgroup: true
-containerd: "{{ containerd_defaults | combine(containerd_override,
-  recursive=true) }}"
 
 cri_dockerd:
   version: v0.4.11

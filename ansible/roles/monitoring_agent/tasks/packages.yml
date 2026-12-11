@@ -15,5 +15,6 @@
     pip_packages|join(' ') }}
   args:
     creates: /usr/local/lib/python{{
-      ansible_python.version.major }}.{{ ansible_python.version.minor
+      ansible_facts['python']['version']['major'] }}.{{
+      ansible_facts['python']['version']['minor']
       }}/dist-packages/mdstat

@@ -1,19 +1,13 @@
-#   Copyright 2018-2022 Docker Inc.
-
-#   Licensed under the Apache License, Version 2.0 (the "License");
-#   you may not use this file except in compliance with the License.
 {{ ansible_managed | comment }}
-{% if k8s.runtime == "docker" %}
 disabled_plugins = {{ containerd.disabled_plugins }}
-{% else %}
-disabled_plugins = []
+{% if containerd.root | length > 0 %}
 root = "{{ containerd.root }}"
+{% endif -%}
 #state = "/run/containerd"
 
 {% if containerd.SystemdCgroup %}
 [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]
   SystemdCgroup = true
-{% endif -%}
 {% endif %}
 
 #subreaper = true

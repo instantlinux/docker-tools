@@ -51,8 +51,6 @@
   when: inventory_hostname != ansible_facts['hostname']
   changed_when: False
 
-- include_tasks: containerd.yml
-
 - include_tasks: cri-dockerd.yml
   when: k8s.runtime == "docker"
 

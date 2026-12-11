@@ -108,8 +108,6 @@
         dest: /etc/systemd/system/docker-permissions.service
         src: docker-permissions.service
 
-    # TODO parse fstab seeking last luks line
-
   always:
     - name: Reenable systemctl start
       ansible.builtin.file:
@@ -122,13 +120,6 @@
         dest: /etc/systemd/system/docker.service
         state: absent
       changed_when: False
-
-- name: Suppress annoying error on subcontainer 'ia_addr' logs
-  ansible.builtin.replace:
-    path: /lib/systemd/system/snmpd.service
-    regexp: 'snmpd -Lsd'
-    replace: 'snmpd -LSid'
-  notify: Restart snmpd
 
 - name: Reload systemd again
   ansible.builtin.systemd:

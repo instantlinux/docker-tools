@@ -3,6 +3,11 @@
 
 # Handlers for services and management actions
 
+- name: Restart containerd
+  service:
+    name: containerd
+    state: restarted
+
 - name: Restart docker
   service:
     name: docker

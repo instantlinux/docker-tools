@@ -12,19 +12,19 @@ kernel_modules:
 network_interface_physical: eth0
 
 network_defaults:
-  address: "{{ hostvars[inventory_hostname]['ansible_default_ipv4']['address'] }}"
+  address: "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] }}"
   addresses:
-  -  "{{ hostvars[inventory_hostname]['ansible_default_ipv4']['address'] }}/24"
-  gateway: "{{ hostvars[inventory_hostname]['ansible_default_ipv4']['gateway'] }}"
+  -  "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['address'] }}/24"
+  gateway: "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['gateway'] }}"
   interface: "{{ network_interface_physical }}"
   mode: dhcp
-  nameservers: "{{ hostvars[inventory_hostname]['ansible_dns']['nameservers'] }}"
-  netmask: "{{ hostvars[inventory_hostname]['ansible_default_ipv4']['netmask'] }}"
+  nameservers: "{{ hostvars[inventory_hostname]['ansible_facts']['dns']['nameservers'] }}"
+  netmask: "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['netmask'] }}"
   optional: false
   routes:
   - to: default
-    via: "{{ hostvars[inventory_hostname]['ansible_default_ipv4']['gateway'] }}"
-  search: "{{ hostvars[inventory_hostname]['ansible_dns']['search'] }}"
+    via: "{{ hostvars[inventory_hostname]['ansible_facts']['default_ipv4']['gateway'] }}"
+  search: "{{ hostvars[inventory_hostname]['ansible_facts']['dns']['search'] }}"
   tailscale:
     enabled: false
     port: 41641

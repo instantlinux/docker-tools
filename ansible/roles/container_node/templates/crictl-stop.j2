@@ -11,9 +11,9 @@ ExecStart=/bin/true
 
 # Run at shutdown/reboot before stopping containerd.service
 ExecStop=/bin/sh -c \
-  'PODS=`/usr/bin/crictl --runtime-endpoint {{ cri_socket }} pods -q --state Ready` && \
-  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ cri_socket }} stopp && \
-  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ cri_socket }} rmp -f'
+  'PODS=`/usr/bin/crictl --runtime-endpoint {{ containerd.socket }} pods -q --state Ready` && \
+  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ containerd.socket }} stopp && \
+  echo "$PODS" | xargs -r /usr/bin/crictl --runtime-endpoint {{ containerd.socket }} rmp -f'
 TimeoutStopSec=60
 
 [Install]
