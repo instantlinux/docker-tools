@@ -1,8 +1,9 @@
 #!/bin/bash
-# Rules update at startup, then daily at CRON_HOUR:CRON_MINUTE (TZ), with a
-# reload of spamd after each successful update
-( /usr/bin/sa-update
-  while true; do
+# Rules update at startup, before spamd loads them, then daily at
+# CRON_HOUR:CRON_MINUTE (TZ), with a reload of spamd after each successful
+# update
+/usr/bin/sa-update
+( while true; do
     now=$(date +%s)
     next=$(date -d "$(printf '%02d:%02d' $((10#$CRON_HOUR)) $((10#$CRON_MINUTE)))" +%s)
     [ "$next" -gt "$now" ] || next=$((next + 86400))
