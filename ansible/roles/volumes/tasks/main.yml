@@ -11,7 +11,7 @@
     dest: "{{ item.value.path }}"
     state: directory
     attributes: "+i"
-  when: item.key != 'tmpfs' and item.value.path not in (
+  when: item.value.get('type') != 'tmpfs' and item.value.path not in (
     ansible_facts['mounts'] | map(attribute='mount') | list)
   register: errmsg
   with_dict: "{{ luks_volumes | combine(network_mounts) |
