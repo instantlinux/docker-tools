@@ -44,6 +44,8 @@ DRIVER | usbhid-ups | driver (see [compatibility list](http://networkupstools.or
 GROUP | nut | local group
 INSTCMDS | | `all` or list of allowed commands, see [cmdvartab](https://github.com/networkupstools/nut/blob/master/data/cmdvartab) `CMDDESC` values
 MAXAGE | 15 | seconds before declaring driver non-responsive
+MINSUPPLIES | 1 | minimum number of power supplies required to keep system running (set to 0 for monitor-only mode)
+MONITOR_POWERVALUE | 1 | power value assigned to the monitored UPS in `upsmon.conf` (set to 0 for monitor-only mode)
 NAME | ups | user-assigned config name
 NOTIFYCMD | | full path of script to run upon notification
 NUT_DEBUG_LEVEL | 0 | verbosity of debug messages
