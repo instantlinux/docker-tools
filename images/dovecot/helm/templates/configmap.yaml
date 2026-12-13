@@ -18,6 +18,8 @@ data:
     mail_path = ~/Mail
     mail_inbox_path = /var/spool/mail/%{user}
     mail_debug = no
+    log_path = /dev/stderr
+    info_log_path = /dev/stdout
 
     first_valid_uid = 300
     passdb ldap {
@@ -62,5 +64,4 @@ data:
     ssl_min_protocol = TLSv1.2
     ssl_server_cert_file = /etc/ssl/certs/smtpd-cert.pem
     ssl_server_key_file = /etc/ssl/private/smtpd-key.pem
-    syslog_facility = "local1"
 {{- end }}
