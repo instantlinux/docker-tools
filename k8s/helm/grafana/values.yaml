@@ -91,7 +91,7 @@ gateway:
 prometheus:
   enabled: true
   image:
-    tag: v3.16.0
+    tag: v3.17.0
 alertmanager:
   enabled: true
   image:
