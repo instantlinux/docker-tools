@@ -50,8 +50,8 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | gitea | ** | self-hosted git repo with many github features |
 | jira | 9.12.1 | ticket tracking |
 | mariadb-galera | [![](https://img.shields.io/docker/v/instantlinux/mariadb-galera?sort=date)](https://hub.docker.com/r/instantlinux/mariadb-galera "Version badge") | automatic cluster setup|
-| nexus | 3.99.0 | binary repo with docker registry |
-| synapse | v1.165.0 | self-hosted team chat |
+| nexus | 3.99.2 | binary repo with docker registry |
+| synapse | v1.167.0 | self-hosted team chat |
 | updater | ** | tool that updates this repo for [inventory.md](lib/build/inventory.md) |
 | wordpress | ** | |
 
@@ -59,13 +59,13 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 
 | Service | Version | Notes |
 | --- | --- | --- |
-| apache | 2.4.71 | web server, with webdav example |
+| apache | 2.4.72 | web server, with webdav example |
 | data-sync | [![](https://img.shields.io/docker/v/instantlinux/data-sync?sort=date)](https://hub.docker.com/r/instantlinux/data-sync "Version badge") | poor-man's SAN for persistent storage |
 | ddclient | [![](https://img.shields.io/docker/v/instantlinux/ddclient?sort=date)](https://hub.docker.com/r/instantlinux/ddclient "Version badge") | Dynamic DNS client |
 | ez-ipupdate | [![](https://img.shields.io/docker/v/instantlinux/ez-ipupdate?sort=date)](https://hub.docker.com/r/instantlinux/ez-ipupdate "Version badge") | Dynamic DNS client |
 | fluent-bit | ** | central logging for Kubernetes |
 | garage | v2.5.0 | S3-compatible object storage |
-| grafana | 13.2.4 | monitoring dashboard with prometheus-based alerting |
+| grafana | 13.4.0 | monitoring dashboard with prometheus-based alerting |
 | guacamole | 1.6.0 | authenticated remote-desktop server |
 | haproxy-keepalived | [![](https://img.shields.io/docker/v/instantlinux/haproxy-keepalived?sort=date)](https://hub.docker.com/r/instantlinux/haproxy-keepalived "Version badge") | load balancer |
 | headscale | v0.29.8 | tailscale-compatible VPN control-plane |
@@ -95,7 +95,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | dovecot | [![](https://img.shields.io/docker/v/instantlinux/dovecot?sort=date)](https://hub.docker.com/r/instantlinux/dovecot "Version badge") | imapd server |
 | postfix | [![](https://img.shields.io/docker/v/instantlinux/postfix?sort=date)](https://hub.docker.com/r/instantlinux/postfix "Version badge") | compact general-purpose image in 11MB |
 | postfix-python | [![](https://img.shields.io/docker/v/instantlinux/postfix-python?sort=date)](https://hub.docker.com/r/instantlinux/postfix-python "Version badge") | postfix with spam-control scripts |
-| snappymail | v3.2.1 | webmail, forked from rainloop imapd-client server |
+| snappymail | v3.3.1 | webmail, forked from rainloop imapd-client server |
 | spamassassin | [![](https://img.shields.io/docker/v/instantlinux/spamassassin?sort=date)](https://hub.docker.com/r/instantlinux/spamassassin "Version badge") | spam control daemon |
 
 **Entertainment**
