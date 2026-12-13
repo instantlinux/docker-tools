@@ -38,7 +38,7 @@
 # path. Two pools are generated for dynamic provisioning, and the following
 # three are set to specific named locations for ease of administration:
 #
-#   admin - read-only continuously synchronized config data per service
+#   admin - (deprecated) read-only continuously synchronized config data
 #   backup - use for centralizing backup content per service
 #   share - read-write continuously synchronized across cluster
 #
@@ -57,7 +57,6 @@
 #   sops -d secrets/regcred.yml | envsubst | kubectl create \
 #     -n $K8S_NAMESPACE --context=sudo -f -
 # 2) Adding a new node
-#   export K8S_WORKER_COUNT=$newcount
 #   make node_labels
 #   K8S_NODES=$node make persistent
 #   NODE=$node make persistent_dirs

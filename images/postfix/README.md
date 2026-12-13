@@ -18,7 +18,7 @@ will be added/updated into main.cf (via postconf).
 
 * Define local users (if not using directory service) as users.sh.
 
-See etc-example directory and kubernetes.yaml / docker-compose.yml.
+See [helm chart](https://github.com/instantlinux/docker-tools/tree/main/images/postfix-python/helm), etc-example directory and docker-compose.yml.
 
 ### Variables
 
@@ -26,6 +26,8 @@ See etc-example directory and kubernetes.yaml / docker-compose.yml.
 | -------- | ------- | ----------- |
 | SASL_SECRETNAME | postfix-sasl-passwd | name of secret for SASL map |
 | TZ | UTC | time zone |
+
+Container UIDs are 2030 (postfix) and 2040 (vmail), with matching GIDs. The postdrop GID is 487.
 
 ### Secrets
 

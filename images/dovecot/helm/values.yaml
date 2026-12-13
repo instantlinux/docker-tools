@@ -115,8 +115,13 @@ deployment:
   - containerPort: 25
   - containerPort: 143
   - containerPort: 993
+  hostUsers: false
   nodeSelector:
     service.dovecot: allow
+  securityContext:
+    capabilities:
+      drop: [ ALL ]
+      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
 volumeMounts:
 - mountPath: /etc/dovecot/conf.local
   name: etc
