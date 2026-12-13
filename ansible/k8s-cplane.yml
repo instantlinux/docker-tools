@@ -17,23 +17,18 @@
 #   [k8s_cplane]
 #   kubernetes.mydomain.com
 #
-# Pick a separate IP address (optional) for the cluster and define group vars:
-#   put this in group_vars/k8s_cplane.yml:
+# Pick a separate IP address (optional, served by keepalived or a
+#   network router) for the cluster and define group vars. Put this in
+#   group_vars/k8s_cplane.yml:
 #
 # k8s_override:
-#   cplane: True
 #   cplane_vip: 192.168.1.10
 # luks_vg: vg01
 # luks_volumes:
-#   docker:
+#   containerd:
 #     inodes: 100
-#     path: /var/lib/docker
+#     path: /var/lib/containerd
 #     size: 2000
-#     vg: "{{ luks_vg }}"
-#   kubelet:
-#     inodes: 100
-#     path: /var/lib/kubelet
-#     size: 4000
 #     vg: "{{ luks_vg }}"
 # network_mount_defaults: {}
 # network_override:

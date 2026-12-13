@@ -55,6 +55,8 @@ If using openldap, turn on openldap's log setting `BER` to view raw packet conte
 
 Need more configurability? Edit the ConfigMap defined in the helm chart.
 
+Container UIDs are 90 (dovecot), 2030 (postfix), 2040 (vmail).
+
 ### Secrets
 
 | Secret | Description |

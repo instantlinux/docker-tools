@@ -24,7 +24,7 @@ ARG GETPIP_SHA=93ac4b816cb62d2f1cd91c53adcc27ee4a2f33fe89cb9e84e2c90b6875a5475f
 ARG GETPIP_URI=https://bootstrap.pypa.io/pip/3.9/get-pip.py
 ARG PYTHON_PIP_VERSION=25.0.1
 
-COPY requirements.txt /root/
+COPY requirements.txt /tmp/
 COPY src/ /usr/local/bin/
 
 RUN apk add -u --no-cache \
@@ -36,7 +36,7 @@ RUN apk add -u --no-cache \
       --break-system-packages && \
     apk add --no-cache --virtual .fetch-deps \
       gcc git freetype-dev jpeg-dev musl-dev zlib-dev && \
-    pip install -r /root/requirements.txt --break-system-packages && \
+    pip install -r /tmp/requirements.txt --break-system-packages && \
     chmod -R g+rx,o+rx /usr/local/bin && \
     adduser -S -u 2026 -g "Spamassassin" -s /bin/sh spamfilter && \
     addgroup spamfilter postdrop && \

@@ -53,7 +53,8 @@ data:
     virtual   unix  -       n       n       -       -       virtual
     lmtp      unix  -       -       n       -       -       lmtp
     anvil     unix  -       -       n       -       1       anvil
-    scache	  unix	-	-	n	-	1	scache
+    scache    unix  -       -       n       -       1       scache
+    postlog   unix-dgram n  -       n       -       1       postlogd
     #
     # ====================================================================
     # Interfaces to non-Postfix software. Be sure to examine the manual
@@ -108,6 +109,7 @@ data:
     delay_warning_time = 4h
     in_flow_delay = 0
     mailbox_size_limit = 0
+    maillog_file = /dev/stdout
     maximal_queue_lifetime = 8h
     message_size_limit = {{ .Values.messageSizeLimit }}
     mydestination = $myhostname, localhost.$mydomain, localhost

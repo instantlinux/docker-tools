@@ -100,6 +100,7 @@ statefulset:
   containerPorts:
   - containerPort: 25
   - containerPort: 3525
+  hostUsers: false
   replicas: 2
   affinity:
     podAntiAffinity:
@@ -110,6 +111,10 @@ statefulset:
             operator: In
             values: [ postfix ]
         topologyKey: kubernetes.io/hostname
+  securityContext:
+    capabilities:
+      drop: [ ALL ]
+      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
 volumeMounts:
 - mountPath: /etc/postfix/postfix.d
   name: config

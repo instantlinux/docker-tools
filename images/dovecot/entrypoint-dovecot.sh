@@ -1,12 +1,5 @@
 #!/bin/sh -e
 
-if [ ! -f /etc/timezone ] && [ ! -z "$TZ" ]; then
-  # At first startup, set timezone
-  apk add --update tzdata
-  cp /usr/share/zoneinfo/$TZ /etc/localtime
-  echo $TZ >/etc/timezone
-fi
-
 if ! ls -A /run/secrets/*key.pem; then
   echo "** Must provide ssl_dh key secret (smtpd-key.pem) **"
   sleep 10
@@ -49,4 +42,4 @@ cp /run/secrets/*key.pem /etc/ssl/private
 /usr/sbin/dovecot
 
 # Chain to postfix entrypoint
-exec /root/entrypoint.sh
+exec /usr/local/bin/entrypoint.sh

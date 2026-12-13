@@ -11,6 +11,7 @@ grub_timeout: 5
 local_group_defaults:
   nagcmd: 486
   nrpe: 552
+  postdrop: 487
   syslog: 113
   users: 100
 
@@ -67,6 +68,9 @@ local_user_defaults:
     uid: 2028
   - name: ddclient
     uid: 2029
+  - name: postfix
+    uid: 2030
+    groups: [ postdrop ]
   - name: git-pull
     uid: 2031
   - name: git-dump
@@ -85,6 +89,8 @@ local_user_defaults:
     uid: 2038
   - name: nut
     uid: 2039
+  - name: vmail
+    uid: 2040
   - name: weewx
     uid: 2071
   - name: coredns-cainj-envoy
