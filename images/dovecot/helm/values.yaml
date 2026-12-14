@@ -121,7 +121,7 @@ deployment:
   securityContext:
     capabilities:
       drop: [ ALL ]
-      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
+      add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID, SYS_CHROOT ]
 volumeMounts:
 - mountPath: /etc/dovecot/conf.local
   name: etc

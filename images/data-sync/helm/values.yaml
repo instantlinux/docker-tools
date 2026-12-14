@@ -15,6 +15,7 @@ statefulset:
       secretKeyRef:
         name: data-sync-ssh
         key: pubkey2
+  hostUsers: false
   nodeSelector:
     service.data-sync: allow
   replicas: 2
@@ -23,6 +24,11 @@ statefulset:
       memory: 4096Mi
     requests:
       memory: 256Mi
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ ALL ]
+      add: [ CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID, SYS_CHROOT ]
 
 volumeMounts:
 - name: archive

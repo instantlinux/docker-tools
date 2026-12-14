@@ -4,6 +4,8 @@ services:
 
   app:
     image: ${REGISTRY_URI:-instantlinux}/postfix:latest
+    cap_drop: [ ALL ]
+    cap_add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID ]
     environment:
       TZ: ${TZ:-UTC}
     volumes:

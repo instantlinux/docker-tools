@@ -112,9 +112,10 @@ statefulset:
             values: [ postfix ]
         topologyKey: kubernetes.io/hostname
   securityContext:
+    allowPrivilegeEscalation: true
     capabilities:
       drop: [ ALL ]
-      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
+      add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID ]
 volumeMounts:
 - mountPath: /etc/postfix/postfix.d
   name: config

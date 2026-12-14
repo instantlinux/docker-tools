@@ -68,7 +68,7 @@ local_user_defaults:
     uid: 2028
   - name: ddclient
     uid: 2029
-  - name: postfix
+  - name: postfix-uid
     uid: 2030
     groups: [ postdrop ]
   - name: git-pull

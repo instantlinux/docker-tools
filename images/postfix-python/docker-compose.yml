@@ -4,6 +4,8 @@ services:
 
   app:
     image: ${REGISTRY_URI:-instantlinux}/postfix-python:${VERSION_POSTFIX:-latest}
+    cap_drop: [ ALL ]
+    cap_add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID ]
     environment:
       DB_HOST: ${DB_HOST:-db}
       CIDR_MIN_SIZE: ${CIDR_MIN_SIZE:-32}

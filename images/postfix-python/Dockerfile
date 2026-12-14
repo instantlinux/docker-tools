@@ -37,7 +37,7 @@ RUN apk add -u --no-cache \
     apk add --no-cache --virtual .fetch-deps \
       gcc git freetype-dev jpeg-dev musl-dev zlib-dev && \
     pip install -r /tmp/requirements.txt --break-system-packages && \
-    chmod -R g+rx,o+rx /usr/local/bin && \
+    chmod 755 /usr/local/bin/* && \
     adduser -S -u 2026 -g "Spamassassin" -s /bin/sh spamfilter && \
     addgroup spamfilter postdrop && \
     apk del .fetch-deps && \
