@@ -4,6 +4,8 @@ services:
 
   dovecot:
     image: ${REGISTRY_URI:-instantlinux}/dovecot:${VERSION_DOVECOT:-latest}
+    cap_drop: [ ALL ]
+    cap_add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID, SYS_CHROOT ]
     volumes:
     - ${ADMIN_PATH:-/opt}/dovecot/etc/:/etc/dovecot/conf.local:ro
     - ${ADMIN_PATH:-/opt}/dovecot/postfix/etc/:/etc/postfix/postfix.d:ro

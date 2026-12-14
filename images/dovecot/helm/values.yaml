@@ -121,7 +121,7 @@ deployment:
   securityContext:
     capabilities:
       drop: [ ALL ]
-      add: [ CHOWN, DAC_OVERRIDE, SETGID, SETUID ]
+      add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID, SYS_CHROOT ]
 volumeMounts:
 - mountPath: /etc/dovecot/conf.local
   name: etc
@@ -204,6 +204,7 @@ data-sync:
     containerPorts: [ containerPort: 22 ]
     env:
       sync_interval: 2
+    hostUsers: true
     nodeSelector:
       service.dovecot: allow
     affinity:
