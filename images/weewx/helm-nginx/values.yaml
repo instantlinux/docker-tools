@@ -24,6 +24,11 @@ deployment:
     requests:
       cpu: 50m
       memory: 128Mi
+  securityContext:
+    capabilities:
+      drop: [ ALL ]
+      add: [ CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID ]
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/nginx/conf.d/wx.conf
   name: config

@@ -28,6 +28,8 @@ statefulset:
     requests:
       cpu: 300m
       memory: 256Mi
+  securityContext:
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /var/lib/postgresql/data
   name: pgdata

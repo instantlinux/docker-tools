@@ -1,8 +1,8 @@
 # Default values for keepalived.
 virtualIpAddress: 192.168.1.200
 deployment:
-  env:
-    keepalived_command_line_arguments: --dump-conf
+  args:
+  - --copy-service
   xenv:
   - name: POD_NAME
     valueFrom:
@@ -11,12 +11,16 @@ deployment:
   hostNetwork: true
   replicas: 2
   securityContext:
+    allowPrivilegeEscalation: true
     capabilities:
-      add: [ NET_ADMIN ]
-  serviceAccountName: example-privileged
+      drop: [ ALL ]
+      add: [ NET_ADMIN, NET_BROADCAST, NET_RAW, CHOWN, DAC_OVERRIDE,
+             FOWNER, SETGID, SETUID, KILL ]
+    readOnlyRootFilesystem: false
 volumeMounts:
-- mountPath: /usr/local/etc/keepalived
+- mountPath: /container/service/keepalived/assets/keepalived.conf
   name: etc
+  subPath: keepalived.conf
 volumes:
 - name: etc
   configMap:

@@ -27,16 +27,22 @@ deployment:
         key: immich-db-password
   containerPorts:
   - containerPort: 2283
+  hostUsers: true
   podSecurityContext:
     runAsUser: 2027
     runAsGroup: 1000
     # gid values for video, render
     supplementalGroups: [ 44, 891 ]
+    seccompProfile:
+      type: Unconfined
   securityContext:
     # GPU access requires privileges. The alternative is somewhat complicated,
     #  see https://github.com/UntouchedWagons/K3S-Intel
     allowPrivilegeEscalation: true
+    capabilities:
+      drop: []
     privileged: true
+    readOnlyRootFilesystem: false
   resources:
     limits:
       cpu: 4000m

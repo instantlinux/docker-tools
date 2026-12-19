@@ -53,12 +53,13 @@ spec:
       {{- end }}
       {{- $podctx := .pod.podSecurityContext | default dict -}}
       {{- if (hasKey $podctx "runAsUser") -}}
-      {{- if not (hasKey $podctx "runAsGroup") -}}
-	{{- $_ := set $podctx  "runAsGroup" (default $podctx.runAsUser
-	    $podctx.fsGroup) -}}
-      {{- end }}
-      {{- if not (hasKey $podctx "runAsNonRoot") -}}
-	{{- $_ := set $podctx "runAsNonRoot" true -}}
+	{{- if not (hasKey $podctx "runAsGroup") -}}
+	  {{- $_ := set $podctx  "runAsGroup" (default $podctx.runAsUser
+	      $podctx.fsGroup) -}}
+	{{- end }}
+	{{- if not (hasKey $podctx "runAsNonRoot") -}}
+	  {{- $_ := set $podctx "runAsNonRoot" true -}}
+        {{- end }}
       {{- end }}
       {{- if not (hasKey $podctx "seccompProfile") -}}
 	{{- $_ := set $podctx "seccompProfile" (dict
@@ -105,7 +106,6 @@ spec:
 	  {{- end }}
           securityContext:
             {{- toYaml $ctx | nindent 12 }}
-          {{- end }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           {{- if hasKey .pod "containerPorts" }}
