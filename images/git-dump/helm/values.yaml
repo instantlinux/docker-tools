@@ -15,6 +15,10 @@ volumeMounts:
   subPath: git-dump
 - mountPath: /var/log
   name: logs
+- mountPath: /home/git-dump
+  name: home
+- mountPath: /tmp
+  name: tmp
 - name: secret-sshkey
   mountPath: /run/secrets/git-dump_sshkey
   subPath: git-dump-sshkey
@@ -26,6 +30,10 @@ volumes:
   hostPath: { path: /var/lib/docker/k8s-volumes/backup }
 - name: logs
   hostPath: { path: /var/lib/docker/k8s-volumes/sync-logs/git.dump }
+- name: home
+  emptyDir: { medium: Memory, sizeLimit: 16Ki }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
 - name: secret-sshkey
   secret:
     secretName: git-dump-sshkey

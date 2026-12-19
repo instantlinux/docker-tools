@@ -17,19 +17,26 @@ statefulset:
     requests:
       cpu: 100m
       memory: 128Mi
+  securityContext:
+    # writes to /var/dcc/map
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/mail/spamassassin/local.cf
   name: etc
   subPath: local.cf
 - mountPath: /var/lib/spamassassin
   name: home
-- mountPath: /var/log
-  name: logs
+- mountPath: /run
+  name: run
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: etc
   configMap:
     name: spamassassin-etc
-- name: logs
+- name: run
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
+- name: tmp
   emptyDir: {}
 volumeClaimTemplates:
 - metadata:

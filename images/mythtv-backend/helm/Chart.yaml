@@ -6,11 +6,11 @@ sources:
 - https://github.com/instantlinux/docker-tools
 - https://github.com/mythtv/mythtv
 type: application
-version: 0.36.2612
+version: 0.36.2612-1
 appVersion: "36.0-fixes.202612030050.c413f61264"
 dependencies:
 - name: chartlib
-  version: 0.26.12
+  version: 0.26.12-1
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux
 - name: data-sync
@@ -18,6 +18,6 @@ dependencies:
   repository: oci://ghcr.io/instantlinux/charts
   condition: data-sync.enabled
 - name: keepalived
-  version: 0.1.0
+  version: 0.1.1
   repository: file://subcharts/keepalived
   condition: keepalived.enabled

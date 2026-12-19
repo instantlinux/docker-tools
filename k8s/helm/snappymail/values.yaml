@@ -20,13 +20,20 @@ deployment:
       drop: [ ALL ]
       add: [ CHOWN, FOWNER, DAC_OVERRIDE, SETGID, SETUID ]
     allowPrivilegeEscalation: false
+  securityContext:
+    # writes to /usr/local/etcphp-fpm.d
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /var/lib/snappymail/_data_
   name: share
   subPath: snappymail/data
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: share
   hostPath: { path: /var/lib/docker/k8s-volumes/share }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 16Mi }
 
 image:
   repository: djmaze/snappymail

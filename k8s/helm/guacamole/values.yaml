@@ -39,3 +39,9 @@ guacamole-server:
       requests:
         cpu: 100m
         memory: 768Mi
+  volumeMounts:
+  - name: tmp
+    mountPath: /tmp
+  volumes:
+  - name: tmp
+    emptyDir: {}

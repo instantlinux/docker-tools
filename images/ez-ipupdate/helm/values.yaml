@@ -5,10 +5,14 @@ deployment:
   podSecurityContext:
     runAsUser: 2030
 volumeMounts:
+- name: tmp
+  mountPath: /tmp
 - name: secret
   mountPath: /run/secrets/ez-ipupdate-user
   subPath: ez-ipupdate-user
 volumes:
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 16Ki }
 - name: secret
   secret:
     secretName: ez-ipupdate-user

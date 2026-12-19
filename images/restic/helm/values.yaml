@@ -51,6 +51,8 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ DAC_READ_SEARCH ]
+    # writes to ~/.profile, TODO fix entrypoint script
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /home/restic-bkp/crontab
   name: cron

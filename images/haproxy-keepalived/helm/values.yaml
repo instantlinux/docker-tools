@@ -26,6 +26,8 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ NET_ADMIN, NET_BIND_SERVICE, NET_RAW ]
+    # writes to /usr/local/etc/haproxy
+    readOnlyRootFilesystem: false
   strategy:
     type: Recreate
 volumeMounts:

@@ -41,6 +41,8 @@ deployment:
       drop: [ ALL ]
       add: [ NET_BIND_SERVICE, NET_RAW ]
     allowPrivilegeEscalation: true
+    # writes to /etc/kea /etc/kea.d /etc/dnsmasq.d /opt/kea
+    readOnlyRootFilesystem: false
   strategy:
     type: Recreate
   affinity:

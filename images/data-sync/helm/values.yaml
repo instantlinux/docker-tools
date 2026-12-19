@@ -29,6 +29,8 @@ statefulset:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID, SYS_CHROOT ]
+    # writes to /root/.ssh /etc/ssh
+    readOnlyRootFilesystem: false
 
 volumeMounts:
 - name: archive

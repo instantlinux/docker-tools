@@ -7,7 +7,6 @@ INSTANCES = $(notdir $(wildcard ./helm/instances/*))
 .PHONY: helm_install
 
 helm_install: /usr/local/bin/helm
-	helm repo add instantlinux https://instantlinux.github.io/docker-tools/
 helm_list:
 	@helm list --time-format="Mon Jan 2 15:04" --all-namespaces \
 	  --kube-context=sudo

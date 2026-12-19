@@ -20,6 +20,8 @@ daemonset:
 volumeMounts:
 - name: admin
   mountPath: /git
+- name: tmp
+  mountPath: /tmp
 - name: sshkey
   mountPath: /run/secrets/git-deploy-sshkey
   readOnly: true
@@ -27,6 +29,8 @@ volumeMounts:
 volumes:
 - name: admin
   hostPath: { path: /var/lib/docker/k8s-volumes/admin }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 - name: sshkey
   secret:
     secretName: git-deploy-sshkey

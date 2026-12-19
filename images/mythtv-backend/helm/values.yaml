@@ -25,12 +25,17 @@ deployment:
     requests:
       cpu: 500m
       memory: 512Mi
+  securityContext:
+    # writes to /etc/mythtv, TODO fix entrypoint
+    readOnlyRootFilesystem: false
 volumeMounts:
 - name: data
   mountPath: /var/mythdata
 - name: share
   mountPath: /home/mythtv
   subPath: mythtv-backend/home
+- name: tmp
+  mountPath: /tmp
 - name: videos
   mountPath: /var/mythtv/videos
   readOnly: true
@@ -50,6 +55,8 @@ volumeMounts:
 volumes:
 - name: data
   hostPath: { path: /var/mythtv }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 - name: videos
   persistentVolumeClaim:
     claimName: videos

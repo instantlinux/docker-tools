@@ -37,13 +37,17 @@ volumeMounts:
 - name: mysql-blacklist-user
   mountPath: /run/secrets/mysql-blacklist-user
   subPath: mysql-blacklist-user
+- name: tmp
+  mountPath: /tmp
 volumes:
 - name: mysql-blacklist-user
   secret:
     secretName: mysql-blacklist-user
 - name: data
   emptyDir: {}
-
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 16Ki }
+ 
 image:
   repository: instantlinux/blacklist
   pullPolicy: IfNotPresent

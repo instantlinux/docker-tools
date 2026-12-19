@@ -10,13 +10,25 @@ deployment:
   podSecurityContext:
     runAsUser: 2029
 volumeMounts:
+- name: etc
+  mountPath: /etc/ddclient
 - name: secret
   mountPath: /run/secrets/ddclient-user
   subPath: ddclient-user
+- name: tmp
+  mountPath: /tmp
+- name: var
+  mountPath: /var/cache/ddclient
 volumes:
 - name: secret
   secret:
     secretName: ddclient-user
+- name: etc
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
+- name: var
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 
 image:
   repository: instantlinux/ddclient

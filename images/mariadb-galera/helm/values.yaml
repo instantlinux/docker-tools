@@ -52,6 +52,8 @@ volumeMounts:
   name: logs
 - mountPath: /var/lib/mysql
   name: data
+- mountPath: /tmp
+  name: tmp
 - name: mysql-root-password
   mountPath: /run/secrets/mysql-root-password
   subPath: mysql-root-password
@@ -62,6 +64,8 @@ volumes:
 - name: mysql-root-password
   secret:
     secretName: mysql-root-password
+- name: tmp
+  emptyDir: {}
 volumeClaimTemplates:
 - metadata:
     name: data

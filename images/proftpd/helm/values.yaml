@@ -23,6 +23,8 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, NET_BIND_SERVICE, SETUID, SETGID, SYS_CHROOT ]
+    # writes to /etc/passwd /etc/ssh /etc/proftpd
+    readOnlyRootFilesystem: false
   strategy:
     type: Recreate
 volumeMounts:

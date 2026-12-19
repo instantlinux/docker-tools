@@ -46,9 +46,13 @@ deployment:
 volumeMounts:
 - mountPath: /nexus-data
   name: nexus
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: nexus
   hostPath: { path: /var/lib/docker/k8s-volumes/nexus }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 
 image:
   repository: sonatype/nexus3
