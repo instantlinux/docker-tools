@@ -116,6 +116,8 @@ statefulset:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID ]
+    # writes to /etc/postfix
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/postfix/postfix.d
   name: config

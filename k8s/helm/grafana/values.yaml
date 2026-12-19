@@ -48,6 +48,8 @@ volumeMounts:
 - mountPath: /var/lib/grafana
   name: data
   subPath: data
+- mountPath: /tmp
+  name: tmp
 - mountPath: /run/secrets/grafana-db-password
   name: grafana-db-password
   readOnly: true
@@ -63,6 +65,8 @@ volumeMounts:
 volumes:
 - name: data
   hostPath: { path: /var/lib/docker/k8s-volumes/share/grafana }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
 - name: grafana-db-password
   secret:
     secretName: grafana-db-password

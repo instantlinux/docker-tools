@@ -19,6 +19,8 @@ volumeMounts:
   subPath: config.yaml
 - mountPath: /var/lib/headplane
   name: data
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: config
   configMap:
@@ -34,6 +36,8 @@ volumes:
       path: cookie_secret
 - name: data
   emptyDir: {}
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
 
 image:
   repository: ghcr.io/tale/headplane

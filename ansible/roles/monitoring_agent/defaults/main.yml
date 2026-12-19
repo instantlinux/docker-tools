@@ -58,7 +58,7 @@ pip_packages:
 prometheus_defaults:
   exporter_enabled: true
   exporter_args: "--collector.filesystem.mount-points-exclude=\
-    '^/(dev|proc|sys|var/lib/kubelet|var/lib/docker/(containers|overlay2).+)($|/)' \
+    '^/(dev|proc|run/containerd|sys|var/lib/kubelet|var/lib/docker/(containers|overlay2).+)($|/)' \
     --collector.netdev.device-exclude='^(veth.*|docker.*)$' \
     --collector.netclass.ignored-devices='^(veth.*|docker.*)$' \
     --no-collector.systemd"

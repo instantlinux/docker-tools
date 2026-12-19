@@ -16,6 +16,8 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, NET_BIND_SERVICE, SETGID, SETUID ]
+    # writes to /etc/timezone, /etc/apache2, /etc/php5, /run/apache2
+    readOnlyRootFilesystem: false
 
 volumeMounts:
 - mountPath: /var/local/squirrelmail/attach
@@ -26,6 +28,8 @@ volumeMounts:
   subPath: squirrelmail/data
 - mountPath: /var/log
   name: logs
+- mountPath: /tmp
+  name: tmp
 - name: squirrelmail-db-password
   mountPath: /run/secrets/squirrelmail-db-password
   subPath: squirrelmail-db-password
@@ -34,6 +38,8 @@ volumes:
   hostPath: { path: /var/lib/docker/k8s-volumes/share }
 - name: logs
   emptyDir: {}
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 16Mi }
 - name: squirrelmail-db-password
   secret:
     secretName: squirrelmail-db-password

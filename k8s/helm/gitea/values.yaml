@@ -75,6 +75,8 @@ volumeMounts:
 - mountPath: /etc/gitea
   name: data
   subPath: etc
+- mountPath: /tmp
+  name: tmp
 - mountPath: /var/backups
   name: backup
   subPath: gitea
@@ -83,6 +85,8 @@ volumes:
   hostPath: { path: /var/lib/docker/k8s-volumes/backup }
 - name: data
   hostPath: { path: /var/lib/docker/k8s-volumes/share/gitea }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
 
 image:
   repository: gitea/gitea

@@ -39,11 +39,16 @@ deployment:
     requests:
       cpu: 100m
       memory: 64Mi
+  securityContext:
+    # writes to weewx.conf
+    readOnlyRootFilesystem: false
   strategy:
     type: Recreate
 volumeMounts:
 - name: usb
   mountPath: /dev/ttyUSB0
+- name: tmp
+  mountPath: /tmp
 - name: var
   mountPath: /var/www/weewx
 - name: weewx-db-password
@@ -61,6 +66,8 @@ volumeMounts:
 volumes:
 - name: usb
   hostPath: { path: /dev/ttyUSB0 }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 - name: var
   emptyDir: { medium: Memory }
 - name: weewx-db-password

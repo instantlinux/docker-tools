@@ -43,6 +43,8 @@ volumeMounts:
   readOnly: true
 - name: run
   mountPath: /run
+- name: tmp
+  mountPath: /tmp
 volumes:
 - name: cache
   emptyDir: {}
@@ -50,8 +52,9 @@ volumes:
   persistentVolumeClaim:
     claimName: mp3
 - name: run
-  emptyDir:
-    medium: Memory
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 256Ki }
 - name: share
   hostPath: { path: /var/lib/docker/k8s-volumes/share }
 

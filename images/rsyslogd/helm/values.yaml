@@ -29,6 +29,8 @@ volumeMounts:
   mountPath: /etc/logrotate.d
 - name: logs
   mountPath: /var/log
+- name: tmp
+  mountPath: /tmp
 - name: work
   mountPath: /var/lib/rsyslog
 volumes:
@@ -41,6 +43,8 @@ volumes:
 - name: logs
   emptyDir:
     mode: 0750
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
 - name: work
   emptyDir:
     mode: 0750

@@ -8,6 +8,17 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, NET_BIND_SERVICE, SETGID, SETUID ]
+volumeMounts:
+- mountPath: /run
+  name: run
+- mountPath: /var/cache/nginx
+  name: cache
+volumes:
+- name: run
+  emptyDir: { medium: Memory, sizeLimit: 16Ki }
+- name: cache
+  emptyDir: {}
+
 image:
   repository: awesometechnologies/synapse-admin
   pullPolicy: IfNotPresent

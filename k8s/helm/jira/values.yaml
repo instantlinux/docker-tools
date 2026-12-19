@@ -25,6 +25,7 @@ deployment:
         name: jira-db-password
   containerPorts:
   - containerPort: 8080
+  hostUsers: true
   nodeSelector:
     service.jira: allow
   podSecurityContext:
@@ -44,7 +45,7 @@ volumeMounts:
   name: data
   readOnly: true
   subPath: mysql-connector/mysql-connector-java-8.0.22.jar
-- mountPath: /opt/atlassian/jira/conf/Catalina/localhost
+- mountPath: /opt/atlassian/jira/work/Catalina/localhost
   name: data
   subPath: catalina
 - mountPath: /opt/atlassian/jira/logs
@@ -53,9 +54,17 @@ volumeMounts:
 - mountPath: /opt/java/openjdk/lib/security/cacerts
   name: data
   subPath: cacerts
+- mountPath: /opt/atlassian/jira/temp
+  name: temp
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: data
   hostPath: { path: /var/lib/docker/k8s-volumes/jira }
+- name: temp
+  emptyDir: {}
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 1Mi }
 
 image:
   repository: atlassian/jira-core

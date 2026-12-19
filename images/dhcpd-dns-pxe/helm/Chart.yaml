@@ -11,7 +11,7 @@ version: 3.2.1
 appVersion: "3.2.1-r1-2.93-r0"
 dependencies:
 - name: chartlib
-  version: 0.26.12
+  version: 0.26.12-1
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux
 - name: mariadb

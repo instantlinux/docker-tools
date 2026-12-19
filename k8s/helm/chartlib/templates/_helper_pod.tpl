@@ -51,30 +51,26 @@ spec:
         (not (hasKey .pod.podSecurityContext "runAsUser"))) }}
       hostUsers: false
       {{- end }}
-      {{- if (hasKey .pod "podSecurityContext") }}
-        {{- $podctx := .pod.podSecurityContext -}}
-        {{- if (hasKey $podctx "runAsUser") -}}
-          {{- if not (hasKey $podctx "runAsGroup") -}}
-            {{- $_ := set $podctx  "runAsGroup" (default $podctx.runAsUser
-                $podctx.fsGroup) -}}
-          {{- end }}
-          {{- if not (hasKey $podctx "runAsNonRoot") -}}
-            {{- $_ := set $podctx "runAsNonRoot" true -}}
-          {{- end }}
-	  {{- if not (hasKey .pod "securityContext") }}
-	    {{- $_ := set .pod "securityContext" (dict
-              "allowPrivilegeEscalation" false
-              "capabilities" (dict "drop" (list "ALL"))) -}}
-          {{- end }}
-        {{- end }}
-        {{- if hasKey $podctx "fsGroup" -}}
-          {{ if not (hasKey $podctx "fsGroupChangePolicy") -}}
-            {{- $_ := set $podctx  "fsGroupChangePolicy" "OnRootMismatch" -}}
-          {{- end }}
-        {{- end }}
+      {{- $podctx := .pod.podSecurityContext | default dict -}}
+      {{- if (hasKey $podctx "runAsUser") -}}
+      {{- if not (hasKey $podctx "runAsGroup") -}}
+	{{- $_ := set $podctx  "runAsGroup" (default $podctx.runAsUser
+	    $podctx.fsGroup) -}}
+      {{- end }}
+      {{- if not (hasKey $podctx "runAsNonRoot") -}}
+	{{- $_ := set $podctx "runAsNonRoot" true -}}
+      {{- end }}
+      {{- if not (hasKey $podctx "seccompProfile") -}}
+	{{- $_ := set $podctx "seccompProfile" (dict
+          "type" "RuntimeDefault") -}}
+      {{- end }}
+      {{- if hasKey $podctx "fsGroup" -}}
+	{{ if not (hasKey $podctx "fsGroupChangePolicy") -}}
+	  {{- $_ := set $podctx  "fsGroupChangePolicy" "OnRootMismatch" -}}
+	{{- end }}
+      {{- end }}
       securityContext:
         {{- toYaml $podctx | nindent 8 }}
-      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           {{- if hasKey .pod "command" }}
@@ -96,11 +92,17 @@ spec:
           {{- if (hasKey .pod "xenv") }}
           {{- toYaml .pod.xenv | nindent 10 }}
           {{- end }}
-          {{- if (hasKey .pod "securityContext") }}
-            {{- $ctx := .pod.securityContext -}}
-            {{- if not (hasKey $ctx "allowPrivilegeEscalation") -}}
-              {{- $_ := set $ctx  "allowPrivilegeEscalation" false -}}
-            {{- end }}
+          {{- $ctx := .pod.securityContext | default dict -}}
+	  {{- if not (hasKey $ctx "allowPrivilegeEscalation") -}}
+	    {{- $_ := set $ctx "allowPrivilegeEscalation" false -}}
+	  {{- end }}
+	  {{- if not (hasKey $ctx "capabilities") -}}
+	    {{- $_ := set $ctx "capabilities" (dict
+              "drop" (list "ALL")) -}}
+	  {{- end }}
+	  {{- if not (hasKey $ctx "readOnlyRootFilesystem") -}}
+	    {{- $_ := set $ctx "readOnlyRootFilesystem" true -}}
+	  {{- end }}
           securityContext:
             {{- toYaml $ctx | nindent 12 }}
           {{- end }}

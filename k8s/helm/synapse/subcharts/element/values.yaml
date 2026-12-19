@@ -32,10 +32,18 @@ volumeMounts:
   name: config
   readOnly: true
   subPath: element.json
+- mountPath: /etc/nginx/conf.d
+  name: nginx-conf
+- mountPath: /tmp
+  name: tmp
 volumes:
 - name: config
   configMap:
     name: synapse-element
+- name: nginx-conf
+  emptyDir: { medium: Memory, sizeLimit: 32Ki }
+- name: tmp
+  emptyDir: { medium: Memory, sizeLimit: 1Mi }
 
 image:
   repository: vectorim/element-web

@@ -122,6 +122,8 @@ deployment:
     capabilities:
       drop: [ ALL ]
       add: [ CHOWN, FOWNER, DAC_OVERRIDE, FSETID, SETGID, SETUID, SYS_CHROOT ]
+    # writes to /etc/dovecot /etc/postfix
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/dovecot/conf.local
   name: etc

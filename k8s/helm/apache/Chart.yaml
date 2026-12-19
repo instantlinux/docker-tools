@@ -10,6 +10,6 @@ version: 2.4.72
 appVersion: "2.4.72"
 dependencies:
 - name: chartlib
-  version: 0.26.12
+  version: 0.26.12-1
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux
