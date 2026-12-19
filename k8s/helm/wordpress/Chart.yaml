@@ -6,10 +6,10 @@ sources:
 - https://github.com/instantlinux/docker-tools
 - https://build.trac.wordpress.org/browser
 type: application
-version: 7.0.0
+version: 7.0.0-1
 appVersion: "7.0.0-php8.5-apache"
 dependencies:
 - name: chartlib
-  version: 0.26.11
+  version: 0.26.12-1
   repository: oci://ghcr.io/instantlinux/charts
   # also available at oci://registry-1.docker.io/instantlinux

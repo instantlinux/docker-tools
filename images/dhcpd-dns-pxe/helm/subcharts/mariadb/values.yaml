@@ -30,12 +30,17 @@ statefulset:
       secretKeyRef:
         key: mysql-root-password
         name: mysql-root-password
+  podSecurityContext:
+    runAsUser: 2008
+    fsGroup: 2008
   resources:
     limits:
       memory: 4096Mi
     requests:
       cpu: 300m
       memory: 128Mi
+  securityContext:
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/mysql/my.cnf.d
   name: etc

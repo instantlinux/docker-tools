@@ -41,6 +41,8 @@ statefulset:
     requests:
       cpu: 300m
       memory: 128Mi
+  securityContext:
+    readOnlyRootFilesystem: false
 volumeMounts:
 - mountPath: /etc/mysql/my.cnf.d
   name: etc

@@ -18,6 +18,8 @@ statefulset:
     requests:
       cpu: 1100m
       memory: 768Mi
+  securityContext:
+    readOnlyRootFilesystem: false
 livenessProbe:
   httpGet:
     path: /ping
