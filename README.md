@@ -50,6 +50,7 @@ The cluster-deployment tools here include helm charts and ansible playbooks to s
 | gitea | ** | self-hosted git repo with many github features |
 | jira | 9.12.1 | ticket tracking |
 | mariadb-galera | [![](https://img.shields.io/docker/v/instantlinux/mariadb-galera?sort=date)](https://hub.docker.com/r/instantlinux/mariadb-galera "Version badge") | automatic cluster setup|
+| [ReMynd](https://remyndai.com) | Local photographic memory for your Mac and your AI agents. | - |
 | nexus | 3.99.2 | binary repo with docker registry |
 | synapse | v1.167.0 | self-hosted team chat |
 | updater | ** | tool that updates this repo for [inventory.md](lib/build/inventory.md) |
