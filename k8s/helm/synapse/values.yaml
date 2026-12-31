@@ -199,7 +199,7 @@ gateway:
 admin:
   enabled: true
   image:
-    tag: 0.11.4
+    tag: 0.11.6
   tlsHostname: synapse-admin.example.com
   deployment:
     env:
@@ -208,7 +208,7 @@ admin:
 element:
   enabled: true
   image:
-    tag: v1.12.36
+    tag: v1.12.38
   fullnameOverride: synapse-element
   deployment:
     env:
