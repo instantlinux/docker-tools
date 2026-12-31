@@ -37,7 +37,7 @@ curl -sS -D - -o /dev/null https://api.github.com/ | \
 
 echo "{"
 
-docker run --rm -i alpine:$ALPINE_VERSION sh <<'EOF'
+sudo docker run --rm -i alpine:$ALPINE_VERSION sh <<'EOF'
 echo " " \"alpine-packages\": {
 for IMG in data-sync ddclient dhcpd-dns-pxe dovecot ez-ipupdate git-dump \
     git-pull haproxy-keepalived mysqldump nagios nut-upsd openldap postfix \
@@ -63,7 +63,7 @@ done
 echo -e "\n  },"
 EOF
 
-docker run --rm -i ubuntu:$UBUNTU_VERSION sh <<'EOF'
+sudo docker run --rm -i ubuntu:$UBUNTU_VERSION sh <<'EOF'
 echo " " \"ubuntu-packages\": {
 apt-get update -qq >/dev/null
 for IMG in blacklist spamassassin; do
@@ -108,7 +108,7 @@ for IMG in alpine docker dxflrs/garage genebit/garage-webui \
     *) REPO=$IMG
   esac
   if [ "$(echo $IMG | cut -d / -f 1)" = "ghcr.io" ]; then
-    TAGS=$(docker run --rm regclient/regctl tag ls --limit 100 ${IMG})
+    TAGS=$(sudo docker run --rm regclient/regctl tag ls --limit 100 ${IMG})
   elif [ "$(echo $IMG | cut -d / -f 1)" = "quay.io" ]; then
     REPO=$(echo $IMG | cut -d / -f 2-)
     TAGS=$(curl -sL https://quay.io/api/v1/repository/$REPO/tag/ | \
@@ -157,7 +157,7 @@ for CHART in alpine apache etcd gitea garage grafana guacamole headscale \
     *)         IMG=$CHART/$CHART;;
   esac
   if [ "$(echo $IMG | cut -d / -f 1)" = "ghcr.io" ]; then
-    TAGS=$(docker run --rm regclient/regctl tag ls --limit 100 ${IMG})
+    TAGS=$(sudo docker run --rm regclient/regctl tag ls --limit 100 ${IMG})
   elif [ "$(echo $IMG | cut -d / -f 1)" = "registry.k8s.io" ]; then
     REPO=$(echo $IMG | cut -d / -f 2)
     TAGS=$(curl -sL https://registry.k8s.io/v2/$REPO/tags/list | \
@@ -182,7 +182,7 @@ for ITEM in cni coredns docker-ce kubernetes pause; do
       https://registry.k8s.io/v2/$ITEM/$ITEM/tags/list | \
       jq -r '.manifest[].tag[]'| grep -E '^[v]*[0-9]+\.[0-9]+(\.[0-9]+)?' | \
       sort -V | tail -n 1);;
-    docker-ce)   ROLE=docker_node; VERSION=$(apt-cache madison $ITEM | \
+    docker-ce)   ROLE=container_node; VERSION=$(apt-cache madison $ITEM | \
        grep -Ev "\-(rc|alpha)" | head -1 | awk -F '|' '{print $2; }' | xargs);;
     kubernetes)  ROLE=kubernetes; VERSION=$(curl -s \
       https://api.github.com/repos/kubernetes/$ITEM/releases | \
@@ -207,7 +207,7 @@ for SOURCE in cert-manager/cert-manager Mirantis/cri-dockerd docker/buildx \
     *) REPO=$SOURCE;;
   esac
   VERSION=$(curl -s https://api.github.com/repos/$REPO/releases | \
-      jq -r '.[].tag_name' | grep -Ev "\-(rc|alpha)" | sort -V | tail -n 1)
+      jq -r '.[].tag_name' | grep -Ev "\-(rc|alpha|beta)" | sort -V | tail -n 1)
   [ $SOURCE = cert-manager/cert-manager ] || echo ,
   echo -n "   " \"$SOURCE\": {\"version\": \"$VERSION\"}
 done

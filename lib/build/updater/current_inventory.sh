@@ -185,7 +185,7 @@ for ITEM in cni coredns docker-ce kubernetes pause; do
       $ROLE/defaults/main.yml | awk '{ print $2; }');;
     coredns)     ROLE=kubernetes; VERSION=$(grep coredns_version: \
       $ROLE/defaults/main.yml | awk '{ print $2; }');;
-    docker-ce)   ROLE=docker_node; VERSION=$(grep package_ver: \
+    docker-ce)   ROLE=container_node; VERSION=$(grep package_ver: \
       $ROLE/defaults/main.yml | awk '{ print $2; }');;
     kubernetes)  ROLE=kubernetes; VERSION=$(grep -m 1 '^[ ]*version:' \
       $ROLE/defaults/main.yml | awk '{ print $2; }');;

@@ -39,7 +39,7 @@ cri_socket: "{{ 'unix:///run/containerd/containerd.sock'
   if k8s.runtime == 'containerd' else 'unix:///var/run/docker.sock' }}"
 
 cri_dockerd:
-  version: v0.4.11
+  version: v0.4.12
 
 oidc:
   client_id: client-not-yet-set
