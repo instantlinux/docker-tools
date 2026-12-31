@@ -22,6 +22,6 @@ dependencies:
   repository: file://subcharts/element
   condition: element.enabled
 - name: postgres
-  version: 0.1.3
+  version: 0.1.4
   repository: file://subcharts/postgres
   condition: postgres.enabled
