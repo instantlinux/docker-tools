@@ -71,7 +71,8 @@ EOF
     cp /etc/nut/local/upsmon.conf /etc/nut/upsmon.conf
   else
     cat <<EOF >>/etc/nut/upsmon.conf
-MONITOR $NAME@localhost 1 $API_USER $API_PASSWORD $SERVER
+MINSUPPLIES ${MINSUPPLIES:-1}
+MONITOR $NAME@localhost ${MONITOR_POWERVALUE:-1} $API_USER $API_PASSWORD $SERVER
 RUN_AS_USER $USER
 EOF
     [ -z "$NOTIFYCMD" ] || echo "NOTIFYCMD \"$NOTIFYCMD\"" >> /etc/nut/upsmon.conf
